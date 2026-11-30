@@ -9,8 +9,8 @@ Two words are kept apart here:
 - A **grammar** is what the structure is: what an author states, what is implied, what refers to
   what.
 
-The fourth experiment compared notations. The fifth compared grammars. The side-by-side examples
-are in [visuals/syntax.html](./visuals/syntax.html).
+The fourth experiment compared notations. The fifth compared grammars. The
+[syntax companion] shows examples side by side.
 
 ## What is already known to be cheap
 
@@ -126,8 +126,7 @@ What a general-purpose format saves is a parser. Two other designers chose YAML.
 ## Six grammars for the same thing
 
 The fifth experiment's six designers each wrote, from the same brief, how a person chooses a
-timer's length and starts it. Three of them are shown here; all six are in
-[visuals/syntax.html](./visuals/syntax.html).
+timer's length and starts it. This chapter shows three. The [syntax companion] shows all six.
 
 **Design A.** A model of state first, then an outline that refers to it. One value of kind
 `duration`; the host decides how to ask for hours and minutes.
@@ -253,3 +252,5 @@ read a file and know what it needs before loading it. A program is opaque until 
 Not examined by any experiment: a syntax embedded in another language's source (such as a tagged
 template), a single file that holds a script block and a description block, and editor tooling of
 any kind.
+
+[syntax companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/syntax.html

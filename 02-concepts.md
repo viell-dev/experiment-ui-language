@@ -55,7 +55,7 @@ The five experiments used different words for the same things. This report uses 
                                      └─────────────┘
 ```
 
-The [architecture companion](./visuals/architecture.html) shows the flow with example data.
+The [architecture companion] shows the flow with example data.
 
 Two properties of this flow matter throughout the report:
 
@@ -98,3 +98,5 @@ is: the Cameleon Reference Framework, which has four levels.
 The practical meaning: the language sits one level above where HTML, QML, XAML, and most UI
 description formats sit. That is what leaves the choice of widgets to the application, and it is
 also why the approach has a ceiling. [Page 9](./09-prior-art.md) covers the history.
+
+[architecture companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/architecture.html

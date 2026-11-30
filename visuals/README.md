@@ -3,7 +3,7 @@
 [Back to the report](../README.md)
 
 These captures show screens produced by the prototypes. Select a capture for the full-size
-image. The [HTML companion pages](#local-html-companions) include source listings, additional
+image. The [HTML companion pages](#html-companions) include source listings, additional
 screenshots, and diagrams.
 
 ## One packing list, four renderings
@@ -49,13 +49,20 @@ renderer produced static snapshots. [Experiment and test results](../03-experime
 
 [Guest experiment and cases](../03-experiments.md#5-guest-interface-written-by-someone-else).
 
-## Local HTML companions
+## HTML companions
 
-Open [index.html](./index.html) from a local copy of the repository in a browser. The pages use
-local assets and can be read offline. On GitHub the HTML links open the file views.
+Open the [companion index] or choose a page below. To browse a local copy offline, open
+`visuals/index.html` in your browser.
 
-- [Architecture](./architecture.html) · data flow, ownership, message shapes, and package layout
-- [Packing list](./four-toolkits.html) · full description and four renderers at four points in the workflow
-- [Extension hosts](./guest-hosts.html) · the sleep timer, registration form, and profile-card cases
-- [First three experiments](./early-experiments.html) · a screen, a request, and a settings schema
-- [Syntax](./syntax.html) · three notations, the full fault-injection charts, and six grammar examples
+- [Architecture] · data flow, ownership, message shapes, and package layout
+- [Packing list] · full description and four renderers at four points in the workflow
+- [Extension hosts] · the sleep timer, registration form, and profile-card cases
+- [First three experiments] · a screen, a request, and a settings schema
+- [Syntax] · three notations, the full fault-injection charts, and six grammar examples
+
+[companion index]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/index.html
+[architecture]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/architecture.html
+[packing list]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/four-toolkits.html
+[extension hosts]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/guest-hosts.html
+[first three experiments]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/early-experiments.html
+[syntax]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/syntax.html

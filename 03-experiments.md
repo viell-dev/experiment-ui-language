@@ -21,9 +21,8 @@ The examples on this page show the descriptions and what the prototypes produced
 | Syntax | XML | Indentation | Braces | All three, giving one tree | Indentation; six paper designs in six grammars |
 | Built in | Python and JavaScript | JavaScript | JavaScript | Python, C++, Rust | Rust runtime; hosts in C++, C#, Rust, Python |
 
-The first three were built one after another; their pictures are in
-[visuals/early-experiments.html](./visuals/early-experiments.html). The fourth was built to test
-what they left open.
+The first three were built in sequence. Their screenshots are in the
+[early experiments companion]. The fourth was built to test what they left open.
 The fifth followed a critical review of the first four, which is described
 [below](#5-guest-interface-written-by-someone-else).
 
@@ -217,7 +216,7 @@ screen packing "Trip packing"
       requires items.any "The list is already empty."
 ```
 
-The pictures are in [visuals/four-toolkits.html](./visuals/four-toolkits.html).
+The [packing-list companion] shows all four renderings.
 
 **What it showed.**
 
@@ -299,7 +298,7 @@ outline
     does profile.follow()
 ```
 
-The pictures are in [visuals/guest-hosts.html](./visuals/guest-hosts.html).
+The [extension hosts companion] shows the three cases across four hosts.
 
 **What it showed.** Each of these is expanded on pages [5](./05-how-it-runs.md),
 [6](./06-logic-text-trust.md), and [7](./07-cost-and-usefulness.md).
@@ -355,3 +354,7 @@ The lead agent reran every test suite and inspected the screenshots. A separate 
 selected report claims against the prototypes, correcting eleven errors or overstatements and
 five omissions. The review sampled the findings. Agreement among these implementations is
 evidence about a shared brief, with possible correlation between models and methods.
+
+[early experiments companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/early-experiments.html
+[packing-list companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/four-toolkits.html
+[extension hosts companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/guest-hosts.html

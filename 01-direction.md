@@ -70,5 +70,7 @@ Text and script might live in separate files or in separate blocks of one file. 
 format would need a section the host can inspect by itself so it can check requirements before
 running anything. Neither a single-file format nor its editor tooling was prototyped.
 
-The [architecture companion](./visuals/architecture.html) shows the data flow and proposed
+The [architecture companion] shows the data flow and proposed
 package boundaries in more detail.
+
+[architecture companion]: https://htmlpreview.github.io/?https://github.com/viell-dev/experiment-ui-language/blob/main/visuals/architecture.html
