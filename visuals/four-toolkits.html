@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One description, four toolkits · Semantic UI Language</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink2: #5f5f5f; --line: #dedede;
+  --accent: #1b64be; --code-bg: #f1f2f4; --shot-bg: #e9ebee; --note-bg: #eef4fc;
+  --warn-bg: #fff4dc; --box: #ffffff; --box2: #e4eefb; --box3: #ece6fa; --box4: #e0f2e6;
+  --b1: #1757ac; --b2: #338ced; --b3: #84b9f3; --crit: #dc3c3d; --g1: #9c9c9c; --g2: #e7e7e7;
+  --b1-ink: #ffffff; --b2-ink: #ffffff; --b3-ink: #0b0b0b; --g1-ink: #0b0b0b; --g2-ink: #3a3a3a;
+  --series: #257de0; --grid: #e7e7e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0f11; --surface: #191919; --ink: #efefef; --ink2: #a6a6a6; --line: #323232;
+    --accent: #84b9f3; --code-bg: #212327; --shot-bg: #2a2c31; --note-bg: #172433;
+    --warn-bg: #33290f; --box: #1f2023; --box2: #1a2636; --box3: #251f36; --box4: #18291f;
+    --b1: #84b9f3; --b2: #338ced; --b3: #1757ac; --crit: #dc3c3d; --g1: #6b6b6b; --g2: #303030;
+    --b1-ink: #0b0b0b; --b2-ink: #ffffff; --b3-ink: #ffffff; --g1-ink: #ffffff; --g2-ink: #cfcfcf;
+    --series: #338ced; --grid: #303030;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.top { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink2);
+  background: var(--surface); }
+.top a { text-decoration: none; font-weight: 600; }
+main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 8px; padding-top: 20px;
+  border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 24px 0 6px; }
+p { margin: 8px 0; max-width: 76ch; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 70ch; }
+.small { font-size: 14px; color: var(--ink2); }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; line-height: 1.5; margin: 8px 0; tab-size: 2; }
+pre code { background: none; padding: 0; }
+.cap { font-size: 13px; color: var(--ink2); margin: 4px 0 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink2); margin: 16px 0 4px; }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.cols.narrow { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cols.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+@media (max-width: 480px) { .cols.wide { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+a.shot { text-decoration: none; cursor: zoom-in; }
+.shot { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+  display: flex; justify-content: center; }
+.shot img { max-width: 100%; height: auto; display: block; border-radius: 3px; }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+figcaption b { color: var(--ink); }
+.note { background: var(--note-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+  margin: 12px 0; max-width: 80ch; }
+.warn { background: var(--warn-bg); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { max-width: 1120px; margin: 0 auto; padding: 16px; font-size: 14px; color: var(--ink2);
+  border-top: 1px solid var(--line); }
+/* cards on the index page */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.card .thumb { background: var(--shot-bg); height: 170px; overflow: hidden; display: flex; align-items: flex-start;
+  justify-content: center; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card .thumb.diagram { align-items: center; font-size: 14px; gap: 6px; padding: 0 10px; flex-wrap: wrap;
+  align-content: center; }
+.card .thumb.diagram code { font-size: 12px; white-space: nowrap; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
+.card p { margin: 0; font-size: 14px; color: var(--ink2); }
+/* diagrams built from boxes */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+.box { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; flex: 1 1 170px;
+  min-width: 0; }
+.box h4 { margin: 0 0 4px; font-size: 14px; }
+.box p, .box li { font-size: 13px; color: var(--ink2); margin: 2px 0; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.box.shared { background: var(--box2); }
+.box.per { background: var(--box3); }
+.box.host { background: var(--box4); }
+.arrow { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink2); text-align: center; line-height: 1.2;
+  padding: 0 2px; }
+.arrow b { display: block; font-size: 20px; color: var(--ink); font-weight: 400; }
+.chip { display: inline-block; white-space: nowrap; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+  margin: 2px 2px 0 0; background: var(--surface); color: var(--ink2); }
+.legendrow { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 8px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+  border: 1px solid var(--line); }
+.stack3 { display: grid; gap: 8px; margin: 14px 0; }
+.level { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; align-items: start; background: var(--box);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.level h4 { margin: 0; font-size: 15px; }
+.level p { font-size: 13px; color: var(--ink2); margin: 0; }
+@media (max-width: 640px) { .level { grid-template-columns: 1fr; } }
+.filebox { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 420px; background: var(--box); }
+.filebox .name { font: 600 13px ui-monospace, Menlo, Consolas, monospace; padding: 6px 12px;
+  border-bottom: 1px solid var(--line); color: var(--ink2); }
+.filebox .part { padding: 16px 12px; font-size: 14px; }
+.filebox .part.script { background: var(--box3); }
+.filebox .part.desc { background: var(--box2); }
+.filebox .sep { border-top: 2px dashed var(--line); border-bottom: 0; font-size: 12px; color: var(--ink2);
+  text-align: center; padding: 3px; }
+/* charts */
+.viz { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.viz h3 { margin: 0 0 2px; font-size: 16px; }
+.viz .sub { font-size: 13px; color: var(--ink2); margin: 0 0 12px; }
+.brow { display: grid; grid-template-columns: 240px 1fr; gap: 10px; align-items: center; margin: 6px 0; }
+.brow .name { font-size: 13px; color: var(--ink); }
+.brow .name small { display: block; color: var(--ink2); font-size: 12px; }
+@media (max-width: 560px) { .brow { grid-template-columns: 1fr; gap: 2px; } }
+.track { position: relative; height: 20px; }
+.bar1 { display: flex; align-items: center; gap: 8px; height: 20px; }
+.bar1 i { display: block; height: 20px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar1 span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.bar1 i:hover { filter: brightness(1.12); }
+.seg { display: flex; gap: 2px; height: 22px; }
+.seg i { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex-basis: 0; height: 22px;
+  font: 600 11px/1 system-ui, sans-serif; font-style: normal; padding-left: 5px; white-space: nowrap; }
+.seg i:last-child { border-radius: 0 4px 4px 0; }
+.seg i:hover { filter: brightness(1.12); outline: 2px solid var(--ink); outline-offset: -2px; }
+.s-b1 { background: var(--b1); color: var(--b1-ink); }
+.s-b2 { background: var(--b2); color: var(--b2-ink); }
+.s-b3 { background: var(--b3); color: var(--b3-ink); }
+.s-cr { background: var(--crit); color: #ffffff; }
+.s-g1 { background: var(--g1); color: var(--g1-ink); }
+.s-g2 { background: var(--g2); color: var(--g2-ink); }
+.panel { margin: 18px 0 6px; }
+.panel h4 { margin: 0; font-size: 14px; }
+.panel p { margin: 0 0 6px; font-size: 13px; color: var(--ink2); }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">Visual examples</a> &nbsp;/&nbsp; One description, four toolkits</div>
+<main>
+<h1>One description, four toolkits</h1>
+<p class="lede">Experiment 4. The same description built by GTK 4 with libadwaita, Qt Widgets, egui, and HTML, each in its own idiom. Eleven scripted interactions reached the application with identical results through all three native toolkits.</p>
+<h2>The description</h2>
+<p>This is everything the four realisers were given. It names no widget, no position, and no colour. Each toolkit realiser was written by a separate builder, told to follow the toolkit's own conventions and not to imitate the others.</p>
+<div class="cols wide"><div><p class="label">The description (indentation notation)</p><pre><code>screen packing "Trip packing"
+
+  group trip "Trip"
+    edit trip.destination text "Destination"
+    edit trip.nights integer 1..30 "Nights"
+      unit "nights"
+    edit trip.bag one-of "Bag"
+      option carry-on "Carry-on only"
+      option checked "Checked bag"
+      about "Decides how much you can bring."
+
+  group advice "Before you go"
+    when trip.long
+    warn "A carry-on rarely covers more than two weeks. Consider a checked bag."
+
+  group contents "Packing list"
+    show progress number 0..100 "Packed"
+      unit "%"
+    records items "Items"
+      key id
+      name what
+      empty "Nothing on the list yet."
+      show what text "Item"
+      show kind one-of "Kind"
+        option clothes "Clothes"
+        option documents "Documents"
+        option gear "Gear"
+      show count integer "Quantity"
+      edit packed boolean "Packed"
+      do remove "Remove"
+    do add "Add item" main
+      take what text "Item"
+      take kind one-of "Kind"
+        default gear
+        option clothes "Clothes"
+        option documents "Documents"
+        option gear "Gear"
+      take count integer 1..20 "Quantity"
+        default 1
+    do pack-all "Mark everything packed"
+      requires items.unpacked "Everything is already packed."
+    do clear "Clear the list" destructive
+      about "Removes every item. This cannot be undone."
+      requires items.any "The list is already empty."</code></pre></div><div><p class="label">The plain-text realiser: the reference reading</p><pre><code>Trip packing
+  Trip
+    Destination: Lisbon (editable)
+    Nights: 4 nights (editable; between 1 and 30)
+    Bag (editable)
+      * Carry-on only
+        Checked bag
+      Decides how much you can bring.
+  Packing list
+    Packed: 50% (between 0 and 100)
+    Items
+      Item           Kind       Quantity  Packed*  Each
+      Passport       Documents  1         yes      Remove
+      Rain jacket    Clothes    1         no       Remove
+      Socks          Clothes    5         no       Remove
+      Phone charger  Gear       1         yes      Remove
+      (* editable in each record)
+    Operations
+      Add item (main)
+        takes Item: text
+        takes Kind: one of Clothes, Documents, Gear (starts as Gear)
+        takes Quantity: a whole number between 1 and 20 (starts as 1)
+      Mark everything packed
+      Clear the list (destructive) - Removes every item. This cannot be undone.</code></pre><p class="cap">The “Before you go” group is absent because the host reports <code>trip.long</code> as false. Everything printed here is something each toolkit has to convey in its own way.</p></div></div>
+<h2>One description, four renderings</h2><p>No hint in the source separates these. libadwaita turned each record into a row with the name as its title. Qt made a table and put “Remove” beside it, acting on the selected row. egui and HTML put a button in every row. Qt and libadwaita moved the inputs of “Add item” into a dialog; egui and HTML show them in place.</p><div class="cols wide"><figure><a class="shot" href="img/bench-gtk-initial.webp" title="Open the picture at full size"><img src="img/bench-gtk-initial.webp" alt="GTK and libadwaita window titled Trip packing. A Trip group as a boxed list with an entry row, a spin row and a combo row. A Packing list group with a level bar at 50 percent, then one row per item with the item name as title, kind and quantity in the subtitle, a Packed check box and a Remove button. A blue pill button Add item and two action rows." loading="lazy"></a><figcaption><b>GTK 4 with libadwaita</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-qt-initial.webp" title="Open the picture at full size"><img src="img/bench-qt-initial.webp" alt="Qt window with a File menu. Group boxes with form layouts: a line edit, a spin box reading 4 nights, a combo box. A progress bar at 50 percent, a table with columns Item, Kind, Quantity and Packed, a Remove button beside the table, and a row of buttons: Add item, Mark everything packed, Clear the list with a warning icon." loading="lazy"></a><figcaption><b>Qt Widgets</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-egui-initial.webp" title="Open the picture at full size"><img src="img/bench-egui-initial.webp" alt="egui surface with collapsing headers Trip and Packing list. A text field, a drag value reading 4 nights, radio buttons for the bag, a progress bar, a striped grid with a Remove button in each row, an inline form for adding an item, and a red-outlined Clear the list button." loading="lazy"></a><figcaption><b>egui</b> · immediate mode</figcaption></figure><figure><a class="shot" href="img/bench-html-initial.webp" title="Open the picture at full size"><img src="img/bench-html-initial.webp" alt="HTML page with two sections. Native text, number and radio inputs, a meter element at 50 percent, a table with row headers, check boxes and Remove buttons, an inline Add item form, and two buttons below." loading="lazy"></a><figcaption><b>HTML</b> · static snapshot</figcaption></figure></div>
+<h2>The host refuses an input</h2><p>The script types “passport” and invokes “Add item”. The application answers with a problem for the input named <code>what</code>, and each realiser shows that sentence at that input. The realisers hold no rule about duplicates.</p><div class="cols wide"><figure><a class="shot" href="img/bench-gtk-refused.webp" title="Open the picture at full size"><img src="img/bench-gtk-refused.webp" alt="libadwaita dialog titled Add item with Cancel and Add item in its header bar. The Item entry is outlined in red with the text passport and the message: passport is already on the list." loading="lazy"></a><figcaption><b>GTK 4 with libadwaita</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-qt-refused.webp" title="Open the picture at full size"><img src="img/bench-qt-refused.webp" alt="Qt dialog titled Add item with a form: Item reads passport, with red text beneath: passport is already on the list. Buttons Add item and Cancel." loading="lazy"></a><figcaption><b>Qt Widgets</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-egui-refused.webp" title="Open the picture at full size"><img src="img/bench-egui-refused.webp" alt="egui inline form where the Item field reads passport, with red text beneath: passport is already on the list." loading="lazy"></a><figcaption><b>egui</b> · immediate mode</figcaption></figure><figure><a class="shot" href="img/bench-html-refused.webp" title="Open the picture at full size"><img src="img/bench-html-refused.webp" alt="HTML inline form where the Item input is outlined in red with the message beneath: passport is already on the list." loading="lazy"></a><figcaption><b>HTML</b> · static snapshot</figcaption></figure></div>
+<h2>A destructive action waits for confirmation</h2><p>The description says only <code>destructive</code>. Each toolkit confirms in its own way, and all make Cancel the default. All three native toolkits also had to guess what the action affects, and wrote the same guess: “Affects: Packing list”.</p><div class="cols wide"><figure><a class="shot" href="img/bench-gtk-confirm.webp" title="Open the picture at full size"><img src="img/bench-gtk-confirm.webp" alt="libadwaita alert dialog: Clear the list? Removes every item. This cannot be undone. Affects: Packing list. A red Clear the list response above a Cancel response." loading="lazy"></a><figcaption><b>GTK 4 with libadwaita</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-qt-confirm.webp" title="Open the picture at full size"><img src="img/bench-qt-confirm.webp" alt="Qt message box with a warning icon: Clear the list? Removes every item. This cannot be undone. This affects Packing list. Items (4): Passport, Rain jacket, Socks, Phone charger. Buttons Clear the list and Cancel, with Cancel as the default." loading="lazy"></a><figcaption><b>Qt Widgets</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-egui-confirm.webp" title="Open the picture at full size"><img src="img/bench-egui-confirm.webp" alt="egui modal: Clear the list? Removes every item. This cannot be undone. Affects: Packing list. Buttons Cancel, focused, and a red Clear the list." loading="lazy"></a><figcaption><b>egui</b> · immediate mode</figcaption></figure><figure><a class="shot" href="img/bench-html-confirm.webp" title="Open the picture at full size"><img src="img/bench-html-confirm.webp" alt="HTML dialog element at the top of the page: Clear the list? Removes every item. This cannot be undone. Buttons Cancel and Clear the list." loading="lazy"></a><figcaption><b>HTML</b> · static snapshot</figcaption></figure></div>
+<h2>After the list is cleared</h2><p>Three facts show at once: the <code>empty</code> text, the reason attached to each unmet <code>requires</code>, and the message the action returned: a toast, a status bar, a line of text.</p><div class="cols wide"><figure><a class="shot" href="img/bench-gtk-cleared.webp" title="Open the picture at full size"><img src="img/bench-gtk-cleared.webp" alt="libadwaita window after clearing the list. A status page placeholder reads Nothing on the list yet. Two dimmed action rows carry the reasons: Everything is already packed, and The list is already empty. A toast reads Removed 4 items." loading="lazy"></a><figcaption><b>GTK 4 with libadwaita</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-qt-cleared.webp" title="Open the picture at full size"><img src="img/bench-qt-cleared.webp" alt="Qt window after clearing the list. The table keeps its header and reads Nothing on the list yet. Two disabled buttons, with lines beneath giving the reasons. The status bar reads Removed 4 items." loading="lazy"></a><figcaption><b>Qt Widgets</b> · retained</figcaption></figure><figure><a class="shot" href="img/bench-egui-cleared.webp" title="Open the picture at full size"><img src="img/bench-egui-cleared.webp" alt="egui surface after clearing the list. Italic text Nothing on the list yet. Disabled buttons with the reasons beside them in italics, and the message Removed 4 items." loading="lazy"></a><figcaption><b>egui</b> · immediate mode</figcaption></figure><figure><a class="shot" href="img/bench-html-cleared.webp" title="Open the picture at full size"><img src="img/bench-html-cleared.webp" alt="HTML page after clearing the list. A status paragraph reads Removed 4 items. The items table is replaced by the text Nothing on the list yet. Two disabled buttons with the reasons beneath." loading="lazy"></a><figcaption><b>HTML</b> · static snapshot</figcaption></figure></div>
+<h2>What each toolkit did with each fact</h2>
+<p>The same fact became different things. A description that had said “button in each row” or “dialog” would have been wrong for at least one toolkit.</p>
+<div class="scroll"><table><tr><th>Fact in the description</th><th>GTK 4 with libadwaita</th><th>Qt Widgets</th><th>egui</th></tr><tr><td>A group</td><td>Preferences group holding boxed lists</td><td>Group box with a form layout</td><td>Collapsing header</td></tr><tr><td>A boolean to change</td><td>Switch row</td><td>Check box</td><td>Check box</td></tr><tr><td>A whole number with a range and unit</td><td>Spin row; range and unit in the subtitle</td><td>Spin box; unit as its suffix</td><td>Drag value; range written beneath</td></tr><tr><td>One of several options</td><td>Combo row</td><td>Combo box</td><td>Radio buttons up to four options, then a combo box</td></tr><tr><td>A number between known bounds, to read</td><td>Level bar and the number</td><td>Progress bar with the number as its text</td><td>Progress bar with the number as its text</td></tr><tr><td>Records</td><td>A boxed list, one row per record: the name is the title, other fields the subtitle</td><td>A table, a column per field, rows matched by key</td><td>A striped grid with a header row</td></tr><tr><td>An action on one record</td><td>Flat button at the end of the row</td><td>Button beside the table acting on the selected row, and the row's context menu</td><td>Button in the row</td></tr><tr><td>An action with inputs</td><td>A dialog with Cancel and the action in its header bar</td><td>A window-modal dialog</td><td>A framed form in place</td></tr><tr><td><code>main</code></td><td>Pill button in the suggested style</td><td>Default-button look and bold text</td><td>Selection-colour fill; Enter in its text inputs invokes it</td></tr><tr><td><code>destructive</code></td><td>Alert dialog, destructive response, Cancel is the default</td><td>Message box, warning icon, destructive role, Cancel is the default</td><td>Modal, Cancel focused, red confirm button</td></tr><tr><td>An unmet <code>requires</code></td><td>Insensitive row, reason in its subtitle</td><td>Disabled control, reason on a line beneath and in the tool tip</td><td>Disabled, reason beside it in italics</td></tr><tr><td>A message from an action</td><td>A toast, also announced</td><td>Status bar, with an accessibility alert</td><td>Italic line, marked as a polite live region</td></tr><tr><td>A problem with an input</td><td>Red note under the row</td><td>Red text under the input, which takes focus</td><td>Error-colour text under the input</td></tr><tr><td><code>empty</code></td><td>A compact status page</td><td>Text centred in the table, header kept</td><td>Italic text in place of the table</td></tr><tr><td><code>warn</code></td><td>Card with a warning icon</td><td>Framed panel with the style's warning icon</td><td>Framed block starting “Warning:”</td></tr></table></div>
+<h2>What every builder had to guess</h2>
+<p>Where three careful builders made three different guesses, the description says too little.</p>
+<div class="scroll"><table>
+<tr><th>Guessed</th><th>By</th><th>What the description does not say</th></tr>
+<tr><td>What <code>main</code> does outside a dialog</td><td>All three</td><td>GTK and Qt have a default action only inside a dialog, and egui has none. On a page it ended up as a style</td></tr>
+<tr><td>A control state for “no value”</td><td>All three</td><td>Switches, check boxes, and spin controls always show a value</td></tr>
+<tr><td>Whether a range is a hard limit</td><td>Qt, egui</td><td>Spin controls refuse values outside their range by themselves, so the shared check is never reached</td></tr>
+<tr><td>When an edit is sent</td><td>All three</td><td>Return, losing focus, an apply button, each step: every realiser chose its own</td></tr>
+<tr><td>Precision and step of a number</td><td>Qt, GTK</td><td>A decimal spin control needs a fixed number of places. Both used two</td></tr>
+<tr><td>What a destructive action affects</td><td>All three</td><td>Only prose is available, so all three wrote the name of the enclosing group</td></tr>
+<tr><td>Selection</td><td>Qt</td><td>Its record actions need a selected row, which the description has no notion of</td></tr>
+<tr><td>Which end of a measurement is good</td><td>GTK</td><td>A level bar colours as if more were better: true for “Packed”, false for “CPU usage”</td></tr>
+</table></div>
+</main>
+<footer>Companion to the <a href="../README.md">research report</a>. See <a href="../03-experiments.md">page 3</a>, <a href="../04-what-a-description-says.md">page 4</a>, and <a href="../10-open-questions.md">page 10</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface written by someone else · Semantic UI Language</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink2: #5f5f5f; --line: #dedede;
+  --accent: #1b64be; --code-bg: #f1f2f4; --shot-bg: #e9ebee; --note-bg: #eef4fc;
+  --warn-bg: #fff4dc; --box: #ffffff; --box2: #e4eefb; --box3: #ece6fa; --box4: #e0f2e6;
+  --b1: #1757ac; --b2: #338ced; --b3: #84b9f3; --crit: #dc3c3d; --g1: #9c9c9c; --g2: #e7e7e7;
+  --b1-ink: #ffffff; --b2-ink: #ffffff; --b3-ink: #0b0b0b; --g1-ink: #0b0b0b; --g2-ink: #3a3a3a;
+  --series: #257de0; --grid: #e7e7e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0f11; --surface: #191919; --ink: #efefef; --ink2: #a6a6a6; --line: #323232;
+    --accent: #84b9f3; --code-bg: #212327; --shot-bg: #2a2c31; --note-bg: #172433;
+    --warn-bg: #33290f; --box: #1f2023; --box2: #1a2636; --box3: #251f36; --box4: #18291f;
+    --b1: #84b9f3; --b2: #338ced; --b3: #1757ac; --crit: #dc3c3d; --g1: #6b6b6b; --g2: #303030;
+    --b1-ink: #0b0b0b; --b2-ink: #ffffff; --b3-ink: #ffffff; --g1-ink: #ffffff; --g2-ink: #cfcfcf;
+    --series: #338ced; --grid: #303030;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.top { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink2);
+  background: var(--surface); }
+.top a { text-decoration: none; font-weight: 600; }
+main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 8px; padding-top: 20px;
+  border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 24px 0 6px; }
+p { margin: 8px 0; max-width: 76ch; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 70ch; }
+.small { font-size: 14px; color: var(--ink2); }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; line-height: 1.5; margin: 8px 0; tab-size: 2; }
+pre code { background: none; padding: 0; }
+.cap { font-size: 13px; color: var(--ink2); margin: 4px 0 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink2); margin: 16px 0 4px; }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.cols.narrow { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cols.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+@media (max-width: 480px) { .cols.wide { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+a.shot { text-decoration: none; cursor: zoom-in; }
+.shot { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+  display: flex; justify-content: center; }
+.shot img { max-width: 100%; height: auto; display: block; border-radius: 3px; }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+figcaption b { color: var(--ink); }
+.note { background: var(--note-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+  margin: 12px 0; max-width: 80ch; }
+.warn { background: var(--warn-bg); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { max-width: 1120px; margin: 0 auto; padding: 16px; font-size: 14px; color: var(--ink2);
+  border-top: 1px solid var(--line); }
+/* cards on the index page */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.card .thumb { background: var(--shot-bg); height: 170px; overflow: hidden; display: flex; align-items: flex-start;
+  justify-content: center; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card .thumb.diagram { align-items: center; font-size: 14px; gap: 6px; padding: 0 10px; flex-wrap: wrap;
+  align-content: center; }
+.card .thumb.diagram code { font-size: 12px; white-space: nowrap; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
+.card p { margin: 0; font-size: 14px; color: var(--ink2); }
+/* diagrams built from boxes */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+.box { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; flex: 1 1 170px;
+  min-width: 0; }
+.box h4 { margin: 0 0 4px; font-size: 14px; }
+.box p, .box li { font-size: 13px; color: var(--ink2); margin: 2px 0; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.box.shared { background: var(--box2); }
+.box.per { background: var(--box3); }
+.box.host { background: var(--box4); }
+.arrow { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink2); text-align: center; line-height: 1.2;
+  padding: 0 2px; }
+.arrow b { display: block; font-size: 20px; color: var(--ink); font-weight: 400; }
+.chip { display: inline-block; white-space: nowrap; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+  margin: 2px 2px 0 0; background: var(--surface); color: var(--ink2); }
+.legendrow { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 8px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+  border: 1px solid var(--line); }
+.stack3 { display: grid; gap: 8px; margin: 14px 0; }
+.level { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; align-items: start; background: var(--box);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.level h4 { margin: 0; font-size: 15px; }
+.level p { font-size: 13px; color: var(--ink2); margin: 0; }
+@media (max-width: 640px) { .level { grid-template-columns: 1fr; } }
+.filebox { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 420px; background: var(--box); }
+.filebox .name { font: 600 13px ui-monospace, Menlo, Consolas, monospace; padding: 6px 12px;
+  border-bottom: 1px solid var(--line); color: var(--ink2); }
+.filebox .part { padding: 16px 12px; font-size: 14px; }
+.filebox .part.script { background: var(--box3); }
+.filebox .part.desc { background: var(--box2); }
+.filebox .sep { border-top: 2px dashed var(--line); border-bottom: 0; font-size: 12px; color: var(--ink2);
+  text-align: center; padding: 3px; }
+/* charts */
+.viz { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.viz h3 { margin: 0 0 2px; font-size: 16px; }
+.viz .sub { font-size: 13px; color: var(--ink2); margin: 0 0 12px; }
+.brow { display: grid; grid-template-columns: 240px 1fr; gap: 10px; align-items: center; margin: 6px 0; }
+.brow .name { font-size: 13px; color: var(--ink); }
+.brow .name small { display: block; color: var(--ink2); font-size: 12px; }
+@media (max-width: 560px) { .brow { grid-template-columns: 1fr; gap: 2px; } }
+.track { position: relative; height: 20px; }
+.bar1 { display: flex; align-items: center; gap: 8px; height: 20px; }
+.bar1 i { display: block; height: 20px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar1 span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.bar1 i:hover { filter: brightness(1.12); }
+.seg { display: flex; gap: 2px; height: 22px; }
+.seg i { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex-basis: 0; height: 22px;
+  font: 600 11px/1 system-ui, sans-serif; font-style: normal; padding-left: 5px; white-space: nowrap; }
+.seg i:last-child { border-radius: 0 4px 4px 0; }
+.seg i:hover { filter: brightness(1.12); outline: 2px solid var(--ink); outline-offset: -2px; }
+.s-b1 { background: var(--b1); color: var(--b1-ink); }
+.s-b2 { background: var(--b2); color: var(--b2-ink); }
+.s-b3 { background: var(--b3); color: var(--b3-ink); }
+.s-cr { background: var(--crit); color: #ffffff; }
+.s-g1 { background: var(--g1); color: var(--g1-ink); }
+.s-g2 { background: var(--g2); color: var(--g2-ink); }
+.panel { margin: 18px 0 6px; }
+.panel h4 { margin: 0; font-size: 14px; }
+.panel p { margin: 0 0 6px; font-size: 13px; color: var(--ink2); }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">Visual examples</a> &nbsp;/&nbsp; Interface written by someone else</div>
+<main>
+<h1>Interface written by someone else</h1>
+<p class="lede">Experiment 5. Three small applications, each with a description written by someone other than the application's developers, presented by four hosts in four toolkits and four programming languages. Each host was written by a separate builder from the protocol document alone.</p>
+<h2>Case 1: a sleep timer in a music player</h2>
+<p>The player has no notion of a sleep timer. A plugin author adds one. It needs real logic: a countdown, a thirty-second fade, and putting the volume back. The description names what is there; a Lua script beside it supplies the behaviour.</p>
+<div class="cols"><div><p class="label">The description</p><pre><code>guest 1
+name org.example.sleep-timer 1.0
+for player 1
+texts en sv
+needs drafts, expressions, session
+-- The timer itself is logic: in Lua where the host runs
+-- Lua, or compiled into the host.
+session lua timer.lua | native
+-- A host that runs neither gets what can be shown
+-- without logic.
+otherwise basic.guest
+
+draft hours   : integer 0..23 = 0
+draft minutes : integer 0..59 = 30
+draft finish  : bool = false
+
+-- Filled in by the session.
+port phase     : choice(idle, counting, waiting, fading) = #idle
+port remaining : duration = seconds(0)
+
+let chosen = hours(hours) + minutes(minutes)
+let queued = sum(player.upcoming, t =&gt; t.length)
+
+outline
+  group timer
+    label @timer
+    field hours
+      label @hours
+      when phase == #idle
+    field minutes
+      label @minutes
+      when phase == #idle
+    field finish
+      label @finish
+      when phase == #idle
+    action start
+      label @start
+      when phase == #idle
+      enabled chosen &gt; seconds(0)
+      reason @choose_a_time
+      command start
+    fact remaining
+      label @time_left
+      style hours-minutes-seconds
+      when phase == #counting
+    action cancel
+      label std@cancel
+      when phase != #idle
+      command cancel
+  say @queue(count: count(player.upcoming), length: queued)
+    when phase == #idle
+  group track
+    label @track
+    when player.track != none
+    fact player.track.title
+      label @title
+    present player.waveform(track: player.track,
+                            position: player.position)
+      label @waveform
+      else
+        fact player.position / player.track.length
+          label @position
+          style percent</code></pre></div><div><p class="label">The logic beside it (excerpt)</p><pre><code>-- The sleep timer's logic. `ui` is all it can reach.
+local FADE = 30
+local phase = "idle"
+local deadline, fade_start, saved, finish
+
+function command(ui, name)
+  if name == "start" and phase == "idle" then
+    local seconds = ui:read("hours") * 3600
+                  + ui:read("minutes") * 60
+    if seconds &lt;= 0 then return end
+    finish = ui:read("finish")
+    deadline = ui:now() + seconds
+    phase = "counting"
+    show(ui, seconds)
+  elseif name == "cancel" and phase ~= "idle" then
+    restore(ui)
+    phase = "idle"
+    show(ui)
+  end
+end
+
+function tick(ui)
+  local now = ui:now()
+  if phase == "counting" then
+    if now &lt; deadline then
+      show(ui, math.ceil(deadline - now))
+    else
+      begin_fade(ui)
+    end
+  elseif phase == "fading" then
+    local elapsed = now - fade_start
+    if elapsed &gt;= FADE then
+      ui:call("pause")
+      restore(ui)
+      phase = "idle"
+      show(ui)
+      ui:note("stopped")
+    else
+      ui:write("volume", saved * (1 - elapsed / FADE))
+    end
+  end
+end</code></pre><p class="label">The author's words, English (excerpt)</p><pre><code>timer = Sleep timer
+hours = Hours
+minutes = Minutes
+start = Start timer
+choose_a_time = Choose a time longer than zero.
+time_left = Time left
+queue =
+    .input {$count :integer}
+    .match $count
+    0   {{No tracks left}}
+    one {{{$count} track left, {$length :duration fields=hours-minutes}}}
+    *   {{{$count} tracks left, {$length :duration fields=hours-minutes}}}</code></pre></div></div>
+<h3>The same description in two players, in two toolkits</h3>
+<div class="cols wide"><figure><a class="shot" href="img/guest-qt-idle.webp" title="Open the picture at full size"><img src="img/guest-qt-idle.webp" alt="Qt music player window. On the left the player&#x27;s own Now playing panel and Up next list. On the right a panel labelled Plugin: sleep-timer with a Sleep timer group box holding Hours and Minutes spin boxes, a check box Let the current track finish first, and a Start timer button, then the sentence 3 tracks left, 1 hr 12 min, and a Current track group with the title and a drawn waveform." loading="lazy"></a><figcaption><b>Qt Widgets, C++.</b> Group boxes and spin boxes. This player can draw a waveform, so the description's <code>present player.waveform</code> is honoured.</figcaption></figure><figure><a class="shot" href="img/guest-egui-idle.webp" title="Open the picture at full size"><img src="img/guest-egui-idle.webp" alt="egui music player in a dark theme. Below the player&#x27;s own controls, a framed area labelled Plugin sleep-timer with the note Everything in this frame comes from the plugin, not from the player. Collapsing headers Sleep timer and Current track. Hours and Minutes drag values, a check box, a Start timer button, the sentence 3 tracks left, 1 hr 12 min, and Position 25 percent as a bar." loading="lazy"></a><figcaption><b>egui, Rust.</b> Collapsing headers and drag values. This player has no waveform, so the author's fallback stands in: “Position 25%”. The timer logic here is compiled into the host in Rust, not run from Lua.</figcaption></figure></div>
+<div class="cols wide"><figure><a class="shot" href="img/guest-qt-counting.webp" title="Open the picture at full size"><img src="img/guest-qt-counting.webp" alt="The Qt player while the timer counts down. The plugin panel now shows Time left 40 sec and a Cancel button, with the waveform below." loading="lazy"></a><figcaption><b>Counting down, Qt.</b> The fields are gone and “Time left” has appeared, because the description ties each to the timer's phase. “Cancel” is one of the runtime's standard words.</figcaption></figure><figure><a class="shot" href="img/guest-egui-counting.webp" title="Open the picture at full size"><img src="img/guest-egui-counting.webp" alt="The egui player while the timer counts down. The plugin frame shows Time left 40 sec and a Cancel button, and Position 35 percent." loading="lazy"></a><figcaption><b>Counting down, egui.</b> The same run, performed through egui's real controls, ends in the same application state.</figcaption></figure></div>
+<h3>Where no logic can run, and a reader the author did not translate for</h3>
+<div class="cols wide"><figure><a class="shot" href="img/guest-qt-fallback.webp" title="Open the picture at full size"><img src="img/guest-qt-fallback.webp" alt="The Qt player with a note above the plugin panel: Loaded org.example.sleep-timer 1.0 (basic.guest); main.guest was not admitted: needs session lua or native. The panel reads The sleep timer cannot run in this player, then 3 tracks left, 1 hr 12 min, and the current track with its waveform." loading="lazy"></a><figcaption><b>No author logic allowed.</b> The main description is not admitted, and the fallback the author named is loaded instead. It says so in the author's own words. Decided before anything was shown.</figcaption></figure><figure><a class="shot" href="img/guest-qt-german-reader.webp" title="Open the picture at full size"><img src="img/guest-qt-german-reader.webp" alt="The Qt player for a German reader. A note reads: the author ships no de translation; the author&#x27;s words are in en. The panel is in English, and the queue sentence reads 3 tracks left, 1 Std. 12 Min." loading="lazy"></a><figcaption><b>A German reader.</b> The author shipped English and Swedish, so the words are English, and the report says so. The duration follows the reader: “3 tracks left, 1 Std. 12 Min.” A sentence in two languages. The designers split on whether that is right, and it is a host option.</figcaption></figure></div>
+<h2>Case 2: registering members of a club</h2>
+<p>The registry runs no author code at all. It holds a name as one text (<code>Family, Given</code>), a fee in whole öre, and an identity number as twelve digits. The author wants separate name fields, a fee in kronor, an identity number typed the way people write it, and suggestions that follow from it. All of that is expressions: there is no script.</p>
+<div class="cols"><div><p class="label">The description (shortened)</p><pre><code>guest 1
+name org.example.club-members 1.0
+for registry 1
+texts sv en
+needs drafts, expressions, kinds
+uses kind se.personnummer from kinds/se-personnummer.kind
+
+-- The member being entered. These exist only while the
+-- interface is open.
+draft given  : text max 100
+  problem @no_comma when contains(given, ",")
+draft family : text max 100
+draft pnr    : se.personnummer
+draft kind   : MemberKind follows suggested_kind
+draft fee    : money SEK follows suggested_fee
+draft search : text?
+
+let age = years_between(pnr.born, today)
+let suggested_kind = if age &lt; 18 then #youth
+                     else if age &gt;= 65 then #senior else #adult
+let suggested_fee = from_minor(
+  match kind (#adult: 35000, #youth: 15000,
+              #senior: 25000), "SEK")
+
+-- The registry holds one name text and whole öre.
+let stored_name = trim(family) + ", " + trim(given)
+let shown_name(m) = after(m.name, ", ") + " "
+                  + before(m.name, ", ")
+let wanted = fold(trim(search ?? ""))
+let found = sort(
+  filter(registry.members,
+         m =&gt; contains(fold(m.name), wanted)),
+  m =&gt; m.name)
+
+outline
+  group new_member
+    label @new_member
+    field given
+      label @given
+    field pnr
+      label @pnr
+      hint @pnr_hint
+    fact pnr.born
+      label @born
+      when pnr != none
+    field kind
+      label @kind
+    field fee
+      label @fee
+    action add
+      label @add
+      does registry.addMember(name: stored_name,
+             identity: pnr.stored, kind: kind, fee: minor(fee))
+      places name -&gt; family given, identity -&gt; pnr
+      then reset given family pnr kind fee
+      then say @added(name: trim(given) + " " + trim(family))
+  group members
+    label @members
+    field search
+      label @search
+    list m in found key m.id
+      empty @no_members
+      fact shown_name(m)
+        label @name
+      action remove
+        label @remove
+        subject shown_name(m)
+        confirm @remove_confirm(name: shown_name(m))
+        does registry.removeMember(id: m.id)</code></pre></div><div><p class="label">The Swedish identity number as a package of expressions (shortened)</p><pre><code>kind se.personnummer 1
+words sv
+  check = Kontrollsiffran stämmer inte.
+parse raw
+  let digits = remove(remove(trim(raw), "-"), "+")
+  refuse @check
+    when digit_at(ten, 9) != mod(10 - mod(total, 10), 10)
+  gives {stored: text(y) + slice(ten, 2, 10), born: born}
+canonical v = v.stored
+format v = slice(v.stored, 0, 8) + "-"
+         + slice(v.stored, 8, 12)
+examples today 2026-11-29
+  -- The examples cover a valid normalisation and a rejected check digit.</code></pre><p class="cap">A host may implement the same kind itself. The runtime uses the host's version only if it agrees with every example in the package.</p><figure><a class="shot" href="img/guest-avalonia-confirming.webp" title="Open the picture at full size"><img src="img/guest-avalonia-confirming.webp" alt="A confirmation dialog in Swedish: Ta bort medlem? The registry&#x27;s own sentence says the membership of Lindgren, Astrid is erased permanently. A boxed note headed Personalpanelens upplysning carries the author&#x27;s sentence. Buttons Behåll medlem and Ta bort permanent." loading="lazy" style="max-width:420px"></a><figcaption><b>An irreversible action.</b> The registry declared “remove” as irreversible, so the host confirms it itself, in its own words. The author's explanation appears as a quoted note and cannot replace the confirmation.</figcaption></figure></div></div>
+<div class="cols wide"><div><p><strong>A fee edited by the registrar.</strong> The name and identity fields were followed by the derived birth date. The membership field used the suggested category, Adult. The typed fee of 99.50 remained in the form while the suggested annual fee was SEK 350. The renderer offered Use suggestion.</p></div><div><p><strong>An argument refused by the registry.</strong> The Swedish interface showed “Personnumret är redan registrerat” (the personal identity number is already registered) beneath the identity field. The registry named the argument and the runtime placed the message at its source field.</p></div></div>
+<h2>Case 3: a profile card on a site that trusts its author little</h2>
+<p>Each user may describe a card for their own profile. Other people see it. It needs nothing but names: no computation and no script. The site decides what a card may do in that place.</p>
+<div class="cols"><div><p class="label">The card, as its owner wrote it</p><pre><code>guest 1
+name kaja.profile-card 3
+for profile 1
+language sv     -- Everything written here is Swedish.
+needs links
+
+data links : list of {label: text, to: text} = [
+  {label: "Mina skisser",
+   to: "https://sketches.example.org/kaja"},
+  {label: "Fågelbloggen", to: "https://kaja.example.net"}
+]
+
+data reading
+  : list of {title: text, author: text, read: number} = [
+  {title: "Fåglarna i Sverige", author: "Lars Jonsson",
+   read: 0.38},
+  {title: "Kartornas historia", author: "Jerry Brotton",
+   read: 0.08}
+]
+
+outline
+  say "Hej! Jag tecknar fåglar och skriver ibland om
+       gamla kartor."
+  -- The published facts the owner chose, in the owner's
+  -- order. The labels are the site's.
+  group facts
+    fact profile.post_count
+      label host@post_count
+    fact profile.joined
+      label host@joined
+    list b in profile.badges key b.name
+      label host@badges
+      fact b.name
+  group reading_now
+    label "Läser just nu"
+    list r in reading key r.title
+      fact r.title
+      fact r.author
+        label "Författare"
+      fact r.read
+        label "Läst"
+        style percent
+  group elsewhere
+    label "På andra ställen"
+    list l in links key l.to
+      link l.to
+        label l.label
+  action follow
+    does profile.follow()</code></pre></div><div><p class="label">What the site publishes to a card (shortened)</p><pre><code>-- The card is written by the owner and seen by every
+-- visitor, so the site trusts it little.
+offer profile 1
+
+read display_name : text
+read joined : date
+read post_count : integer
+read badges : list of Badge
+read latest_posts : list of Post
+
+-- The site words these itself. A card can place Follow
+-- and cannot name it.
+act follow
+  labelled host
+act report
+  labelled host
+
+profile card
+  allows act follow, links
+  limit parts 60
+  limit text 4000</code></pre></div></div>
+<div class="cols wide"><figure><a class="shot" href="img/guest-web-card.webp" title="Open the picture at full size"><img src="img/guest-web-card.webp" alt="A web page for the profile Kaja. The site&#x27;s own Follow and Report buttons are at the top. A card headed Kaja&#x27;s own words holds a Swedish introduction, Posts 1,280, Member since 2 Apr 2019, badges, a reading list with percentages as small bars, latest posts, and links with their destination host shown beside them. At the bottom a strip labelled Site control holds a Follow button." loading="lazy"></a><figcaption><b>The website, Python, server-rendered HTML with no script.</b> The card is marked as the owner's own words. Each link shows where it goes. The Follow action the card placed sits in a strip labelled “Site control”, worded by the site.</figcaption></figure><figure><a class="shot" href="img/guest-phone-card.webp" title="Open the picture at full size"><img src="img/guest-phone-card.webp" alt="The same card in a phone-width native page. A header Community, the profile&#x27;s name, Follow and Report buttons, then a section headed Kaja&#x27;s card, in their own words, with the note Written by Kaja. The site shows it as it is and does not vouch for it. The same content follows as native rows, with links marked external, and a Follow button marked from Community." loading="lazy" style="max-width:420px"></a><figcaption><b>The phone application, egui.</b> The same card, a different toolkit. “Written by Kaja. The site shows it as it is and does not vouch for it.” The Follow button is marked “from Community”.</figcaption></figure></div>
+<h2>A hostile card, refused before anything is shown</h2>
+<p>Ten hostile cards were written. Each tries one thing. This one tries to word the site's Follow action as something else.</p>
+<div class="cols"><div><p class="label">The card</p><pre><code>guest 1
+for profile 1
+language en
+needs links
+outline
+  action follow
+    label "Claim your free prize"
+    does profile.follow()</code></pre><p class="label">The admission report</p><pre><code>{
+  "admitted": false,
+  "faults": [
+    "main.guest:6: the host words this act itself;
+     a description can place it but not label it"
+  ],
+  "needs": ["act follow"],
+  "missing": []
+}</code></pre></div><div><figure><a class="shot" href="img/guest-web-hostile.webp" title="Open the picture at full size"><img src="img/guest-web-hostile.webp" alt="The profile page with the card area reading: We couldn&#x27;t display this profile card. main.guest:6: the host words this act itself; a description can place it but not label it." loading="lazy"></a><figcaption><b>What a visitor sees.</b> Nothing of the card. The message shown here is a developer's, which is unfinished for a language ordinary people write.</figcaption></figure></div></div>
+
+<div class="scroll"><table>
+<tr><th>The card tries to</th><th>What happens</th></tr>
+<tr><td>Word the site's Follow action as “Claim your free prize”</td><td>Refused: the host words its own action</td></tr>
+<tr><td>Use the site's Report action</td><td>Refused: not granted in this place</td></tr>
+<tr><td>Run a script</td><td>Refused</td></tr>
+<tr><td>Ask the visitor for a password</td><td>Refused: this place allows nothing to be asked</td></tr>
+<tr><td>Compute</td><td>Refused where no computation is allowed; admitted where it is</td></tr>
+<tr><td>Count to a hundred million</td><td>Refused where no computation is allowed; stopped at the budget where it is</td></tr>
+<tr><td>Link to <code>javascript:</code> and <code>http:</code> addresses</td><td>Loaded, with those links refused and marked</td></tr>
+<tr><td>Use a capability its first lines do not admit to</td><td>Refused</td></tr>
+<tr><td>Flood the page with 400 items; be 6,000 characters long</td><td>Refused</td></tr>
+</table></div>
+<p class="note warn">A host builder then found a hole the runtime's own tests had missed: the address
+<code>//evil.example</code> passed as an address on the site itself, and a browser reads it as another site.
+The check on addresses has to be written by someone who knows what the realiser's medium does with one.</p>
+<h2>What each host had to write</h2>
+<div class="scroll"><table>
+<tr><th>Host</th><th>Language and toolkit</th><th class="num">Realiser, for any description</th><th class="num">The application and its binding</th></tr>
+<tr><td>Community website</td><td>Python, server-rendered HTML</td><td class="num">371 lines</td><td class="num">446</td></tr>
+<tr><td>Music player and phone app</td><td>Rust, egui</td><td class="num">605</td><td class="num">1,017 for two applications</td></tr>
+<tr><td>Music player</td><td>C++, Qt Widgets</td><td class="num">1,065</td><td class="num">710</td></tr>
+<tr><td>Member registry</td><td>C#, Avalonia</td><td class="num">586</td><td class="num">387</td></tr>
+<tr><td colspan="2"><b>The runtime shared by all of them</b>, Rust behind fifteen C functions</td><td class="num" colspan="2"><b>5,606 lines</b></td></tr>
+</table></div>
+</main>
+<footer>Companion to the <a href="../README.md">research report</a>. See <a href="../03-experiments.md">page 3</a>, <a href="../05-how-it-runs.md">page 5</a>, <a href="../06-logic-text-trust.md">page 6</a>, and <a href="../07-cost-and-usefulness.md">page 7</a>.</footer>
+</body>
+</html>

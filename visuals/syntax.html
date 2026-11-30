@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notations and grammars · Semantic UI Language</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink2: #5f5f5f; --line: #dedede;
+  --accent: #1b64be; --code-bg: #f1f2f4; --shot-bg: #e9ebee; --note-bg: #eef4fc;
+  --warn-bg: #fff4dc; --box: #ffffff; --box2: #e4eefb; --box3: #ece6fa; --box4: #e0f2e6;
+  --b1: #1757ac; --b2: #338ced; --b3: #84b9f3; --crit: #dc3c3d; --g1: #9c9c9c; --g2: #e7e7e7;
+  --b1-ink: #ffffff; --b2-ink: #ffffff; --b3-ink: #0b0b0b; --g1-ink: #0b0b0b; --g2-ink: #3a3a3a;
+  --series: #257de0; --grid: #e7e7e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0f11; --surface: #191919; --ink: #efefef; --ink2: #a6a6a6; --line: #323232;
+    --accent: #84b9f3; --code-bg: #212327; --shot-bg: #2a2c31; --note-bg: #172433;
+    --warn-bg: #33290f; --box: #1f2023; --box2: #1a2636; --box3: #251f36; --box4: #18291f;
+    --b1: #84b9f3; --b2: #338ced; --b3: #1757ac; --crit: #dc3c3d; --g1: #6b6b6b; --g2: #303030;
+    --b1-ink: #0b0b0b; --b2-ink: #ffffff; --b3-ink: #ffffff; --g1-ink: #ffffff; --g2-ink: #cfcfcf;
+    --series: #338ced; --grid: #303030;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.top { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink2);
+  background: var(--surface); }
+.top a { text-decoration: none; font-weight: 600; }
+main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 8px; padding-top: 20px;
+  border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 24px 0 6px; }
+p { margin: 8px 0; max-width: 76ch; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 70ch; }
+.small { font-size: 14px; color: var(--ink2); }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; line-height: 1.5; margin: 8px 0; tab-size: 2; }
+pre code { background: none; padding: 0; }
+.cap { font-size: 13px; color: var(--ink2); margin: 4px 0 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink2); margin: 16px 0 4px; }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.cols.narrow { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cols.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+@media (max-width: 480px) { .cols.wide { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+a.shot { text-decoration: none; cursor: zoom-in; }
+.shot { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+  display: flex; justify-content: center; }
+.shot img { max-width: 100%; height: auto; display: block; border-radius: 3px; }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+figcaption b { color: var(--ink); }
+.note { background: var(--note-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+  margin: 12px 0; max-width: 80ch; }
+.warn { background: var(--warn-bg); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { max-width: 1120px; margin: 0 auto; padding: 16px; font-size: 14px; color: var(--ink2);
+  border-top: 1px solid var(--line); }
+/* cards on the index page */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.card .thumb { background: var(--shot-bg); height: 170px; overflow: hidden; display: flex; align-items: flex-start;
+  justify-content: center; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card .thumb.diagram { align-items: center; font-size: 14px; gap: 6px; padding: 0 10px; flex-wrap: wrap;
+  align-content: center; }
+.card .thumb.diagram code { font-size: 12px; white-space: nowrap; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
+.card p { margin: 0; font-size: 14px; color: var(--ink2); }
+/* diagrams built from boxes */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+.box { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; flex: 1 1 170px;
+  min-width: 0; }
+.box h4 { margin: 0 0 4px; font-size: 14px; }
+.box p, .box li { font-size: 13px; color: var(--ink2); margin: 2px 0; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.box.shared { background: var(--box2); }
+.box.per { background: var(--box3); }
+.box.host { background: var(--box4); }
+.arrow { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink2); text-align: center; line-height: 1.2;
+  padding: 0 2px; }
+.arrow b { display: block; font-size: 20px; color: var(--ink); font-weight: 400; }
+.chip { display: inline-block; white-space: nowrap; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+  margin: 2px 2px 0 0; background: var(--surface); color: var(--ink2); }
+.legendrow { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 8px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+  border: 1px solid var(--line); }
+.stack3 { display: grid; gap: 8px; margin: 14px 0; }
+.level { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; align-items: start; background: var(--box);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.level h4 { margin: 0; font-size: 15px; }
+.level p { font-size: 13px; color: var(--ink2); margin: 0; }
+@media (max-width: 640px) { .level { grid-template-columns: 1fr; } }
+.filebox { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 420px; background: var(--box); }
+.filebox .name { font: 600 13px ui-monospace, Menlo, Consolas, monospace; padding: 6px 12px;
+  border-bottom: 1px solid var(--line); color: var(--ink2); }
+.filebox .part { padding: 16px 12px; font-size: 14px; }
+.filebox .part.script { background: var(--box3); }
+.filebox .part.desc { background: var(--box2); }
+.filebox .sep { border-top: 2px dashed var(--line); border-bottom: 0; font-size: 12px; color: var(--ink2);
+  text-align: center; padding: 3px; }
+/* charts */
+.viz { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.viz h3 { margin: 0 0 2px; font-size: 16px; }
+.viz .sub { font-size: 13px; color: var(--ink2); margin: 0 0 12px; }
+.brow { display: grid; grid-template-columns: 240px 1fr; gap: 10px; align-items: center; margin: 6px 0; }
+.brow .name { font-size: 13px; color: var(--ink); }
+.brow .name small { display: block; color: var(--ink2); font-size: 12px; }
+@media (max-width: 560px) { .brow { grid-template-columns: 1fr; gap: 2px; } }
+.track { position: relative; height: 20px; }
+.bar1 { display: flex; align-items: center; gap: 8px; height: 20px; }
+.bar1 i { display: block; height: 20px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar1 span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.bar1 i:hover { filter: brightness(1.12); }
+.seg { display: flex; gap: 2px; height: 22px; }
+.seg i { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex-basis: 0; height: 22px;
+  font: 600 11px/1 system-ui, sans-serif; font-style: normal; padding-left: 5px; white-space: nowrap; }
+.seg i:last-child { border-radius: 0 4px 4px 0; }
+.seg i:hover { filter: brightness(1.12); outline: 2px solid var(--ink); outline-offset: -2px; }
+.s-b1 { background: var(--b1); color: var(--b1-ink); }
+.s-b2 { background: var(--b2); color: var(--b2-ink); }
+.s-b3 { background: var(--b3); color: var(--b3-ink); }
+.s-cr { background: var(--crit); color: #ffffff; }
+.s-g1 { background: var(--g1); color: var(--g1-ink); }
+.s-g2 { background: var(--g2); color: var(--g2-ink); }
+.panel { margin: 18px 0 6px; }
+.panel h4 { margin: 0; font-size: 14px; }
+.panel p { margin: 0 0 6px; font-size: 13px; color: var(--ink2); }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">Visual examples</a> &nbsp;/&nbsp; Notations and grammars</div>
+<main>
+<h1>Notations and grammars</h1>
+<p class="lede">No syntax has been chosen. This page shows what was measured and compared: three notations for one grammar, and six grammars for one task.</p>
+<h2>The same content in three notations</h2>
+<p>Experiment 4 wrote the same screens in three notations. Each example was authored once and converted by a formatter, so the three hold exactly the same content and differ only in how it is spelled. All three parse to one generic shape: a keyword, positional arguments, and child nodes.</p>
+<div class="cols"><div><p class="label">Indentation · a keyword first on every line</p><pre><code>group trip "Trip"
+  edit trip.destination text "Destination"
+  edit trip.nights integer 1..30 "Nights"
+    unit "nights"
+  edit trip.bag one-of "Bag"
+    option carry-on "Carry-on only"
+    option checked "Checked bag"
+    about "Decides how much you can bring."
+
+group contents "Packing list"
+  do pack-all "Mark everything packed"
+    requires items.unpacked "Everything is already packed."
+  do clear "Clear the list" destructive
+    about "Removes every item. This cannot be undone."
+    requires items.any "The list is already empty."</code></pre></div><div><p class="label">Braces · the type in the declaration header</p><pre><code>group trip "Trip" {
+  edit trip.destination: text "Destination"
+  edit trip.nights: integer 1..30 "Nights" { unit "nights" }
+  edit trip.bag: one-of "Bag" {
+    option carry-on "Carry-on only"
+    option checked "Checked bag"
+    about "Decides how much you can bring."
+  }
+}
+
+group contents "Packing list" {
+  do pack-all "Mark everything packed" {
+    requires items.unpacked "Everything is already packed."
+  }
+  do clear "Clear the list" destructive {
+    about "Removes every item. This cannot be undone."
+    requires items.any "The list is already empty."
+  }
+}</code></pre></div><div><p class="label">XML · attributes and child elements</p><pre><code>&lt;group id="trip" title="Trip"&gt;
+  &lt;edit path="trip.destination" type="text" label="Destination"/&gt;
+  &lt;edit path="trip.nights" type="integer" min="1" max="30"
+        label="Nights" unit="nights"/&gt;
+  &lt;edit path="trip.bag" type="one-of" label="Bag"
+        about="Decides how much you can bring."&gt;
+    &lt;option id="carry-on" label="Carry-on only"/&gt;
+    &lt;option id="checked" label="Checked bag"/&gt;
+  &lt;/edit&gt;
+&lt;/group&gt;
+
+&lt;group id="contents" title="Packing list"&gt;
+  &lt;do op="pack-all" label="Mark everything packed"
+      requires="items.unpacked"
+      requires-reason="Everything is already packed."/&gt;
+  &lt;do op="clear" label="Clear the list" destructive="true"
+      about="Removes every item. This cannot be undone."
+      requires="items.any"
+      requires-reason="The list is already empty."/&gt;
+&lt;/group&gt;</code></pre></div></div>
+<h2>What each notation costs to write</h2>
+<p>Every character of a source file is either content the author chose (names, numbers, text people read) or notation the syntax demands (keywords, punctuation, quotes, closing tags). Content is identical across the three, so notation per character of content measures overhead directly.</p>
+<div class="viz"><h3>Notation characters per character of content</h3><p class="sub">Both examples together: 1,024 characters of content in indentation and braces, 1,016 in XML. Lower is less to type and read.</p><div class="brow"><div class="name">Indentation</div><div class="bar1"><i style="width:31.2%" title="Indentation: 0.50 notation characters per character of content"></i><span>0.50</span></div></div><div class="brow"><div class="name">Braces</div><div class="bar1"><i style="width:33.8%" title="Braces: 0.54 notation characters per character of content"></i><span>0.54</span></div></div><div class="brow"><div class="name">XML</div><div class="bar1"><i style="width:92.5%" title="XML: 1.48 notation characters per character of content"></i><span>1.48</span></div></div><details><summary>The numbers per example</summary><div class="scroll"><table><tr><th>Example</th><th>Notation</th><th class="num">Lines</th><th class="num">Characters</th><th class="num">Content</th><th class="num">Notation</th><th class="num">Notation per content</th></tr><tr><td>Packing</td><td>Indentation</td><td class="num">41</td><td class="num">1,394</td><td class="num">649</td><td class="num">347</td><td class="num">0.53</td></tr><tr><td>Packing</td><td>Braces</td><td class="num">46</td><td class="num">1,445</td><td class="num">649</td><td class="num">372</td><td class="num">0.57</td></tr><tr><td>Packing</td><td>XML</td><td class="num">41</td><td class="num">2,035</td><td class="num">643</td><td class="num">1,015</td><td class="num">1.58</td></tr><tr><td>Monitor</td><td>Indentation</td><td class="num">18</td><td class="num">690</td><td class="num">375</td><td class="num">160</td><td class="num">0.43</td></tr><tr><td>Monitor</td><td>Braces</td><td class="num">21</td><td class="num">721</td><td class="num">375</td><td class="num">179</td><td class="num">0.48</td></tr><tr><td>Monitor</td><td>XML</td><td class="num">21</td><td class="num">1,022</td><td class="num">373</td><td class="num">486</td><td class="num">1.30</td></tr></table></div></details></div>
+<h2>What happens when the source is damaged</h2>
+<p>Each source was damaged with one small mistake at a time, at every possible position, and compiled: 3,857 damaged sources in all. Only notation was damaged. The outcome to fear is the red one: the source still compiles, and something now belongs to a different parent.</p>
+<div class="viz"><h3>What the compiler does with one small mistake</h3><p class="sub">Share of damaged sources by outcome. Each bar is 100%.</p><div class="legendrow"><span><span class="sw s-b1"></span>Reported on the line of the mistake</span><span><span class="sw s-b2"></span>Reported within 3 lines</span><span><span class="sw s-b3"></span>Reported farther away</span><span><span class="sw s-cr"></span>⚠ Accepted silently, and something changed owner</span><span><span class="sw s-g1"></span>Accepted, with a declaration removed or reordered</span><span><span class="sw s-g2"></span>No effect on the tree</span></div><div class="panel"><h4>Delete one character of notation</h4><p>A typo or an omission: a missing brace, quote, slash, keyword letter, or space.</p><div class="brow"><div class="name">Indentation<small>692 damaged sources</small></div><div class="seg" role="img" aria-label="Indentation: on the line 89.7%; within 3 lines 2.0%; no effect 8.2%"><i class="s-b1" style="flex-grow:89.7" title="Indentation: on the line, 89.7%">90%</i><i class="s-b2" style="flex-grow:2.0" title="Indentation: within 3 lines, 2.0%"></i><i class="s-g2" style="flex-grow:8.2" title="Indentation: no effect, 8.2%"></i></div></div><div class="brow"><div class="name">Braces, errors located by indentation<small>774 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, errors located by indentation: on the line 71.1%; within 3 lines 7.0%; no effect 22.0%"><i class="s-b1" style="flex-grow:71.1" title="Braces, errors located by indentation: on the line, 71.1%">71%</i><i class="s-b2" style="flex-grow:7.0" title="Braces, errors located by indentation: within 3 lines, 7.0%"></i><i class="s-g2" style="flex-grow:22.0" title="Braces, errors located by indentation: no effect, 22.0%">22%</i></div></div><div class="brow"><div class="name">Braces, plain errors<small>774 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, plain errors: on the line 71.1%; within 3 lines 2.3%; farther away 4.7%; no effect 22.0%"><i class="s-b1" style="flex-grow:71.1" title="Braces, plain errors: on the line, 71.1%">71%</i><i class="s-b2" style="flex-grow:2.3" title="Braces, plain errors: within 3 lines, 2.3%"></i><i class="s-b3" style="flex-grow:4.7" title="Braces, plain errors: farther away, 4.7%"></i><i class="s-g2" style="flex-grow:22.0" title="Braces, plain errors: no effect, 22.0%">22%</i></div></div><div class="brow"><div class="name">XML<small>1,673 damaged sources</small></div><div class="seg" role="img" aria-label="XML: on the line 78.5%; within 3 lines 13.3%; farther away 5.4%; no effect 2.7%"><i class="s-b1" style="flex-grow:78.5" title="XML: on the line, 78.5%">78%</i><i class="s-b2" style="flex-grow:13.3" title="XML: within 3 lines, 13.3%">13%</i><i class="s-b3" style="flex-grow:5.4" title="XML: farther away, 5.4%"></i><i class="s-g2" style="flex-grow:2.7" title="XML: no effect, 2.7%"></i></div></div></div><div class="panel"><h4>Delete one line</h4><p>A bad merge or an accidental cut.</p><div class="brow"><div class="name">Indentation<small>59 damaged sources</small></div><div class="seg" role="img" aria-label="Indentation: on the line 16.9%; within 3 lines 13.6%; farther away 1.7%; changed owner 10.2%; removed or reordered 55.9%; no effect 1.7%"><i class="s-b1" style="flex-grow:16.9" title="Indentation: on the line, 16.9%">17%</i><i class="s-b2" style="flex-grow:13.6" title="Indentation: within 3 lines, 13.6%">14%</i><i class="s-b3" style="flex-grow:1.7" title="Indentation: farther away, 1.7%"></i><i class="s-cr" style="flex-grow:10.2" title="Indentation: changed owner, 10.2%">10%</i><i class="s-g1" style="flex-grow:55.9" title="Indentation: removed or reordered, 55.9%">56%</i><i class="s-g2" style="flex-grow:1.7" title="Indentation: no effect, 1.7%"></i></div></div><div class="brow"><div class="name">Braces, errors located by indentation<small>67 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, errors located by indentation: on the line 32.8%; within 3 lines 17.9%; farther away 1.5%; removed or reordered 46.3%; no effect 1.5%"><i class="s-b1" style="flex-grow:32.8" title="Braces, errors located by indentation: on the line, 32.8%">33%</i><i class="s-b2" style="flex-grow:17.9" title="Braces, errors located by indentation: within 3 lines, 17.9%">18%</i><i class="s-b3" style="flex-grow:1.5" title="Braces, errors located by indentation: farther away, 1.5%"></i><i class="s-g1" style="flex-grow:46.3" title="Braces, errors located by indentation: removed or reordered, 46.3%">46%</i><i class="s-g2" style="flex-grow:1.5" title="Braces, errors located by indentation: no effect, 1.5%"></i></div></div><div class="brow"><div class="name">Braces, plain errors<small>67 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, plain errors: within 3 lines 6.0%; farther away 46.3%; removed or reordered 46.3%; no effect 1.5%"><i class="s-b2" style="flex-grow:6.0" title="Braces, plain errors: within 3 lines, 6.0%"></i><i class="s-b3" style="flex-grow:46.3" title="Braces, plain errors: farther away, 46.3%">46%</i><i class="s-g1" style="flex-grow:46.3" title="Braces, plain errors: removed or reordered, 46.3%">46%</i><i class="s-g2" style="flex-grow:1.5" title="Braces, plain errors: no effect, 1.5%"></i></div></div><div class="brow"><div class="name">XML<small>62 damaged sources</small></div><div class="seg" role="img" aria-label="XML: on the line 14.5%; within 3 lines 24.2%; farther away 25.8%; removed or reordered 35.5%"><i class="s-b1" style="flex-grow:14.5" title="XML: on the line, 14.5%">14%</i><i class="s-b2" style="flex-grow:24.2" title="XML: within 3 lines, 24.2%">24%</i><i class="s-b3" style="flex-grow:25.8" title="XML: farther away, 25.8%">26%</i><i class="s-g1" style="flex-grow:35.5" title="XML: removed or reordered, 35.5%">36%</i></div></div></div><div class="panel"><h4>Swap two neighbouring lines</h4><p>A line moved one step too far.</p><div class="brow"><div class="name">Indentation<small>51 damaged sources</small></div><div class="seg" role="img" aria-label="Indentation: on the line 25.5%; within 3 lines 19.6%; changed owner 17.6%; removed or reordered 19.6%; no effect 17.6%"><i class="s-b1" style="flex-grow:25.5" title="Indentation: on the line, 25.5%">26%</i><i class="s-b2" style="flex-grow:19.6" title="Indentation: within 3 lines, 19.6%">20%</i><i class="s-cr" style="flex-grow:17.6" title="Indentation: changed owner, 17.6%">18%</i><i class="s-g1" style="flex-grow:19.6" title="Indentation: removed or reordered, 19.6%">20%</i><i class="s-g2" style="flex-grow:17.6" title="Indentation: no effect, 17.6%">18%</i></div></div><div class="brow"><div class="name">Braces, errors located by indentation<small>59 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, errors located by indentation: on the line 22.0%; within 3 lines 16.9%; changed owner 20.3%; removed or reordered 20.3%; no effect 20.3%"><i class="s-b1" style="flex-grow:22.0" title="Braces, errors located by indentation: on the line, 22.0%">22%</i><i class="s-b2" style="flex-grow:16.9" title="Braces, errors located by indentation: within 3 lines, 16.9%">17%</i><i class="s-cr" style="flex-grow:20.3" title="Braces, errors located by indentation: changed owner, 20.3%">20%</i><i class="s-g1" style="flex-grow:20.3" title="Braces, errors located by indentation: removed or reordered, 20.3%">20%</i><i class="s-g2" style="flex-grow:20.3" title="Braces, errors located by indentation: no effect, 20.3%">20%</i></div></div><div class="brow"><div class="name">Braces, plain errors<small>59 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, plain errors: on the line 22.0%; within 3 lines 16.9%; changed owner 20.3%; removed or reordered 20.3%; no effect 20.3%"><i class="s-b1" style="flex-grow:22.0" title="Braces, plain errors: on the line, 22.0%">22%</i><i class="s-b2" style="flex-grow:16.9" title="Braces, plain errors: within 3 lines, 16.9%">17%</i><i class="s-cr" style="flex-grow:20.3" title="Braces, plain errors: changed owner, 20.3%">20%</i><i class="s-g1" style="flex-grow:20.3" title="Braces, plain errors: removed or reordered, 20.3%">20%</i><i class="s-g2" style="flex-grow:20.3" title="Braces, plain errors: no effect, 20.3%">20%</i></div></div><div class="brow"><div class="name">XML<small>54 damaged sources</small></div><div class="seg" role="img" aria-label="XML: on the line 25.9%; within 3 lines 29.6%; farther away 3.7%; changed owner 20.4%; removed or reordered 20.4%"><i class="s-b1" style="flex-grow:25.9" title="XML: on the line, 25.9%">26%</i><i class="s-b2" style="flex-grow:29.6" title="XML: within 3 lines, 29.6%">30%</i><i class="s-b3" style="flex-grow:3.7" title="XML: farther away, 3.7%"></i><i class="s-cr" style="flex-grow:20.4" title="XML: changed owner, 20.4%">20%</i><i class="s-g1" style="flex-grow:20.4" title="XML: removed or reordered, 20.4%">20%</i></div></div></div><div class="panel"><h4>Shift one line by one indentation level</h4><p>A paste at the wrong depth.</p><div class="brow"><div class="name">Indentation<small>116 damaged sources</small></div><div class="seg" role="img" aria-label="Indentation: on the line 59.5%; within 3 lines 29.3%; farther away 1.7%; changed owner 8.6%; removed or reordered 0.9%"><i class="s-b1" style="flex-grow:59.5" title="Indentation: on the line, 59.5%">60%</i><i class="s-b2" style="flex-grow:29.3" title="Indentation: within 3 lines, 29.3%">29%</i><i class="s-b3" style="flex-grow:1.7" title="Indentation: farther away, 1.7%"></i><i class="s-cr" style="flex-grow:8.6" title="Indentation: changed owner, 8.6%"></i><i class="s-g1" style="flex-grow:0.9" title="Indentation: removed or reordered, 0.9%"></i></div></div><div class="brow"><div class="name">Braces, errors located by indentation<small>130 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, errors located by indentation: no effect 100.0%"><i class="s-g2" style="flex-grow:100.0" title="Braces, errors located by indentation: no effect, 100.0%">100%</i></div></div><div class="brow"><div class="name">Braces, plain errors<small>130 damaged sources</small></div><div class="seg" role="img" aria-label="Braces, plain errors: no effect 100.0%"><i class="s-g2" style="flex-grow:100.0" title="Braces, plain errors: no effect, 100.0%">100%</i></div></div><div class="brow"><div class="name">XML<small>120 damaged sources</small></div><div class="seg" role="img" aria-label="XML: no effect 100.0%"><i class="s-g2" style="flex-grow:100.0" title="XML: no effect, 100.0%">100%</i></div></div></div><details><summary>Table view</summary><div class="scroll"><table><tr><th>Notation</th><th class="num">Damaged sources</th><th class="num">On the line</th><th class="num">Within 3 lines</th><th class="num">Farther away</th><th class="num">Changed owner</th><th class="num">Removed or reordered</th><th class="num">No effect</th></tr><tr><th colspan="8">Delete one character of notation</th></tr><tr><td>Indentation</td><td class="num">692</td><td class="num">89.7%</td><td class="num">2.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">8.2%</td></tr><tr><td>Braces, errors located by indentation</td><td class="num">774</td><td class="num">71.1%</td><td class="num">7.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">22.0%</td></tr><tr><td>Braces, plain errors</td><td class="num">774</td><td class="num">71.1%</td><td class="num">2.3%</td><td class="num">4.7%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">22.0%</td></tr><tr><td>XML</td><td class="num">1,673</td><td class="num">78.5%</td><td class="num">13.3%</td><td class="num">5.4%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">2.7%</td></tr><tr><th colspan="8">Delete one line</th></tr><tr><td>Indentation</td><td class="num">59</td><td class="num">16.9%</td><td class="num">13.6%</td><td class="num">1.7%</td><td class="num">10.2%</td><td class="num">55.9%</td><td class="num">1.7%</td></tr><tr><td>Braces, errors located by indentation</td><td class="num">67</td><td class="num">32.8%</td><td class="num">17.9%</td><td class="num">1.5%</td><td class="num">0.0%</td><td class="num">46.3%</td><td class="num">1.5%</td></tr><tr><td>Braces, plain errors</td><td class="num">67</td><td class="num">0.0%</td><td class="num">6.0%</td><td class="num">46.3%</td><td class="num">0.0%</td><td class="num">46.3%</td><td class="num">1.5%</td></tr><tr><td>XML</td><td class="num">62</td><td class="num">14.5%</td><td class="num">24.2%</td><td class="num">25.8%</td><td class="num">0.0%</td><td class="num">35.5%</td><td class="num">0.0%</td></tr><tr><th colspan="8">Swap two neighbouring lines</th></tr><tr><td>Indentation</td><td class="num">51</td><td class="num">25.5%</td><td class="num">19.6%</td><td class="num">0.0%</td><td class="num">17.6%</td><td class="num">19.6%</td><td class="num">17.6%</td></tr><tr><td>Braces, errors located by indentation</td><td class="num">59</td><td class="num">22.0%</td><td class="num">16.9%</td><td class="num">0.0%</td><td class="num">20.3%</td><td class="num">20.3%</td><td class="num">20.3%</td></tr><tr><td>Braces, plain errors</td><td class="num">59</td><td class="num">22.0%</td><td class="num">16.9%</td><td class="num">0.0%</td><td class="num">20.3%</td><td class="num">20.3%</td><td class="num">20.3%</td></tr><tr><td>XML</td><td class="num">54</td><td class="num">25.9%</td><td class="num">29.6%</td><td class="num">3.7%</td><td class="num">20.4%</td><td class="num">20.4%</td><td class="num">0.0%</td></tr><tr><th colspan="8">Shift one line by one indentation level</th></tr><tr><td>Indentation</td><td class="num">116</td><td class="num">59.5%</td><td class="num">29.3%</td><td class="num">1.7%</td><td class="num">8.6%</td><td class="num">0.9%</td><td class="num">0.0%</td></tr><tr><td>Braces, errors located by indentation</td><td class="num">130</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">100.0%</td></tr><tr><td>Braces, plain errors</td><td class="num">130</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">100.0%</td></tr><tr><td>XML</td><td class="num">120</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">100.0%</td></tr></table></div></details></div>
+
+<div class="cols wide">
+<div class="note"><b>Indentation</b> reports typos closest to the mistake, and it is the only notation that
+silently moves a declaration to another parent: in 10% of deleted lines and 9% of shifted lines.</div>
+<div class="note"><b>Plain brace errors</b> are the worst located. A parser notices an unbalanced brace at the
+end of the file: up to 48 lines from the mistake here.</div>
+<div class="note"><b>Braces with errors located by indentation</b> were the safest combination tested. No silent
+change of owner from a deleted character, a deleted line, or a shifted line, at about 9% more notation.</div>
+<div class="note"><b>No notation</b> protects against a line that crosses a block boundary. Swapping two lines
+changed an owner about one time in five in all three.</div>
+</div>
+<p class="label">A brace error located by indentation</p><pre><code>4:1 error: the block opened by `screen` on line 1 is never closed; add a `}`.
+The braces and the indentation first disagree here, so the mistake is probably
+on this line or the one before</code></pre>
+<p class="cap">Formatted source repeats its block structure in its indentation. When braces do not pair up, the first line where indentation and brace depth disagree is almost always where the mistake is.</p>
+<p class="small">Limits: two small examples of one vocabulary; one parser per notation, written for the experiment; the faults are mechanical and evenly spread, which is not how people make mistakes. It says nothing about which notation is easier to read or learn.</p>
+<h2>The same thing in six grammars</h2>
+<p>Experiment 5 gave six designers the same brief. None saw the earlier experiments or each other's work. These are excerpts from each designer's own files, all showing how a person chooses a timer's length and starts it. They differ in what an author states and what is implied, not only in punctuation.</p>
+<div class="cols wide"><div><p class="label">Design A · Tenor</p><pre><code>state length : duration 1 min .. 12 h step 1 min = 30 min
+
+action start
+  label @start
+  enabled-if phase == #idle
+  does
+    set endsAt = now + length
+    set phase = #counting
+
+outline
+  section timer
+    if phase == #idle
+      ask length
+        label @length
+        units hours, minutes
+      offer start</code></pre><p class="cap">A model of state first, then an outline that refers to it. One value of kind <code>duration</code>; the host decides how to ask for hours and minutes.</p></div><div><p class="label">Design B · unnamed</p><pre><code>session:
+  runtime: session.lua@1
+  drafts:
+    hours: {type: Int, required: true, min: 0, max: 999, initial: 0}
+    minutes: {type: Int, required: true, min: 0, max: 59, initial: 30}
+  commands: [start, cancel]
+view:
+  - kind: group
+    when: {get: state.idle}
+    children:
+      - {kind: edit, bind: hours, label: {msg: hours}}
+      - {kind: edit, bind: minutes, label: {msg: minutes}}
+      - {kind: operation, call: session.start, label: {msg: start}}</code></pre><p class="cap">YAML. The description holds only references. Drafts and commands belong to a session written in Lua beside it.</p></div><div><p class="label">Design C · Strand</p><pre><code>forms.draft options {
+  hours: integer(0..168) = 0;
+  minutes: integer(0..59) = 30;
+  validate durationPositive: rules.total &gt; seconds(0), issue $positive;
+}
+edit hours label $hours target options.hours;
+edit minutes label $minutes target options.minutes;
+rules.when idle (rules.phase == idle) {
+  invoke startTimer label $start event rules.start enabled options.valid;
+}</code></pre><p class="cap">Statements with keywords, and optional modules (<code>forms</code>, <code>rules</code>) that add their own blocks.</p></div><div><p class="label">Design D · Pith</p><pre><code>keep length: duration, finest: minutes, from: 1 min, to: 12 h
+  starts: 30 min
+
+ask length: "Stop the music in"
+  when: phase = idle
+offer start: "Start timer"
+  when: phase = idle
+
+action start
+  set ends to now + length
+  set phase to counting</code></pre><p class="cap">Flat statements. Words are written in place, in the source language, and the name of the thing is the translation key. The condition is a property.</p></div><div><p class="label">Design E · Parley</p><pre><code>n.field("hours", label=msg("hours"), type="int",
+        min=0, max=23, value=s.hours),
+n.field("minutes", label=msg("minutes"), type="int",
+        min=0, max=59, value=s.minutes),
+n.action("start", label=msg("start"), effect="none",
+         rank="primary", enabled=not too_short)
+
+@p.on_press("start")
+def _():
+    s.deadline = time.time() + s.hours * 3600 + s.minutes * 60
+    s.phase = "running"</code></pre><p class="cap">No description file. A program in the author's language builds the tree and handles what comes back. This designer was told to argue for this shape.</p></div><div><p class="label">Design F · Task shapes</p><pre><code>screens:
+  timer:
+    monitor:
+      actions:
+        - {open: set, label: {msg: set}, available: "$logic.canStart"}
+  set:
+    form:
+      questions:
+        - {id: hours, type: integer, label: {msg: hours},
+           min: 0, max: 24, initial: 0}
+        - {id: minutes, type: integer, label: {msg: minutes},
+           min: 0, max: 59, initial: 30}
+      submit:
+        invoke: "@timer.start"
+        input: {hours: "$draft.hours", minutes: "$draft.minutes"}
+        then: timer</code></pre><p class="cap">Screens of fixed shapes. Choosing the length is a Form, reached from a Monitor. This designer was told to argue for this shape.</p></div></div>
+
+<div class="scroll"><table>
+<tr><th>Question</th><th>Answers found</th></tr>
+<tr><td>Is the model separate from what is presented?</td><td>Separate and declared first (A, D). Declared in a module block (B, C). Held by the program (E). Per screen (F)</td></tr>
+<tr><td>What does a part refer to?</td><td>A declared name (A, D). A port named by a string (B). A path (C). Nothing, the program passes values (E). A slot of the screen (F)</td></tr>
+<tr><td>Where do the words live?</td><td>A key into a separate file (A, B, C, E, F). In place, in the source language (D)</td></tr>
+<tr><td>How is “only while idle” said?</td><td>A block around the parts (A, C). A property of each part (B, D). Ordinary control flow (E). Separate screens (F)</td></tr>
+<tr><td>One duration or two numbers?</td><td>One value whose kind lets the host ask in hours and minutes (A, D). Two integers the author adds up (B, C, E, F)</td></tr>
+</table></div>
+<h3>Lines an author writes, per case</h3>
+<div class="scroll"><table>
+<tr><th>Design</th><th class="num">Sleep timer</th><th class="num">Member registration</th><th class="num">Profile card</th></tr>
+<tr><td>A · indented, logic in the language</td><td class="num">149</td><td class="num">218</td><td class="num">61</td></tr>
+<tr><td>B · YAML, logic in a script</td><td class="num">202</td><td class="num">179</td><td class="num">58</td></tr>
+<tr><td>C · braces, optional modules</td><td class="num">213</td><td class="num">152</td><td class="num">79</td></tr>
+<tr><td>D · flat statements, most implied</td><td class="num">115</td><td class="num">120</td><td class="num">54</td></tr>
+<tr><td>E · a program builds the tree</td><td class="num">218</td><td class="num">401</td><td class="num">113</td></tr>
+<tr><td>F · YAML, fixed screen shapes</td><td class="num">260</td><td class="num">157</td><td class="num">79</td></tr>
+<tr><td>The same sleep timer as a web widget (HTML, CSS, JavaScript)</td><td class="num">126</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>The same sleep timer as a native Qt plugin (C++)</td><td class="num">173</td><td class="num"></td><td class="num"></td></tr>
+</table></div>
+<p class="note">The design that implied the most (D) was the smallest in every case. How much the grammar implies
+mattered more than the notation. And none of these differences reaches a host: all six end in the same tree.</p>
+</main>
+<footer>Companion to the <a href="../README.md">research report</a>. See <a href="../08-syntax.md">page 8</a>.</footer>
+</body>
+</html>

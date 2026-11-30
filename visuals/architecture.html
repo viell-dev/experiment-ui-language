@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the pieces fit · Semantic UI Language</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink2: #5f5f5f; --line: #dedede;
+  --accent: #1b64be; --code-bg: #f1f2f4; --shot-bg: #e9ebee; --note-bg: #eef4fc;
+  --warn-bg: #fff4dc; --box: #ffffff; --box2: #e4eefb; --box3: #ece6fa; --box4: #e0f2e6;
+  --b1: #1757ac; --b2: #338ced; --b3: #84b9f3; --crit: #dc3c3d; --g1: #9c9c9c; --g2: #e7e7e7;
+  --b1-ink: #ffffff; --b2-ink: #ffffff; --b3-ink: #0b0b0b; --g1-ink: #0b0b0b; --g2-ink: #3a3a3a;
+  --series: #257de0; --grid: #e7e7e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0f11; --surface: #191919; --ink: #efefef; --ink2: #a6a6a6; --line: #323232;
+    --accent: #84b9f3; --code-bg: #212327; --shot-bg: #2a2c31; --note-bg: #172433;
+    --warn-bg: #33290f; --box: #1f2023; --box2: #1a2636; --box3: #251f36; --box4: #18291f;
+    --b1: #84b9f3; --b2: #338ced; --b3: #1757ac; --crit: #dc3c3d; --g1: #6b6b6b; --g2: #303030;
+    --b1-ink: #0b0b0b; --b2-ink: #ffffff; --b3-ink: #ffffff; --g1-ink: #ffffff; --g2-ink: #cfcfcf;
+    --series: #338ced; --grid: #303030;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.top { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink2);
+  background: var(--surface); }
+.top a { text-decoration: none; font-weight: 600; }
+main { max-width: 1120px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 8px; padding-top: 20px;
+  border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 24px 0 6px; }
+p { margin: 8px 0; max-width: 76ch; }
+.lede { font-size: 18px; color: var(--ink2); max-width: 70ch; }
+.small { font-size: 14px; color: var(--ink2); }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; line-height: 1.5; margin: 8px 0; tab-size: 2; }
+pre code { background: none; padding: 0; }
+.cap { font-size: 13px; color: var(--ink2); margin: 4px 0 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink2); margin: 16px 0 4px; }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.cols.narrow { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cols.wide { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+@media (max-width: 480px) { .cols.wide { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+a.shot { text-decoration: none; cursor: zoom-in; }
+.shot { background: var(--shot-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+  display: flex; justify-content: center; }
+.shot img { max-width: 100%; height: auto; display: block; border-radius: 3px; }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+figcaption b { color: var(--ink); }
+.note { background: var(--note-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+  margin: 12px 0; max-width: 80ch; }
+.warn { background: var(--warn-bg); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--ink2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { max-width: 1120px; margin: 0 auto; padding: 16px; font-size: 14px; color: var(--ink2);
+  border-top: 1px solid var(--line); }
+/* cards on the index page */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.card .thumb { background: var(--shot-bg); height: 170px; overflow: hidden; display: flex; align-items: flex-start;
+  justify-content: center; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card .thumb.diagram { align-items: center; font-size: 14px; gap: 6px; padding: 0 10px; flex-wrap: wrap;
+  align-content: center; }
+.card .thumb.diagram code { font-size: 12px; white-space: nowrap; }
+.card .body { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 17px; color: var(--accent); }
+.card p { margin: 0; font-size: 14px; color: var(--ink2); }
+/* diagrams built from boxes */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+.box { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; flex: 1 1 170px;
+  min-width: 0; }
+.box h4 { margin: 0 0 4px; font-size: 14px; }
+.box p, .box li { font-size: 13px; color: var(--ink2); margin: 2px 0; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.box.shared { background: var(--box2); }
+.box.per { background: var(--box3); }
+.box.host { background: var(--box4); }
+.arrow { flex: 0 0 auto; align-self: center; font-size: 13px; color: var(--ink2); text-align: center; line-height: 1.2;
+  padding: 0 2px; }
+.arrow b { display: block; font-size: 20px; color: var(--ink); font-weight: 400; }
+.chip { display: inline-block; white-space: nowrap; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+  margin: 2px 2px 0 0; background: var(--surface); color: var(--ink2); }
+.legendrow { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 8px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+  border: 1px solid var(--line); }
+.stack3 { display: grid; gap: 8px; margin: 14px 0; }
+.level { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px; align-items: start; background: var(--box);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.level h4 { margin: 0; font-size: 15px; }
+.level p { font-size: 13px; color: var(--ink2); margin: 0; }
+@media (max-width: 640px) { .level { grid-template-columns: 1fr; } }
+.filebox { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 420px; background: var(--box); }
+.filebox .name { font: 600 13px ui-monospace, Menlo, Consolas, monospace; padding: 6px 12px;
+  border-bottom: 1px solid var(--line); color: var(--ink2); }
+.filebox .part { padding: 16px 12px; font-size: 14px; }
+.filebox .part.script { background: var(--box3); }
+.filebox .part.desc { background: var(--box2); }
+.filebox .sep { border-top: 2px dashed var(--line); border-bottom: 0; font-size: 12px; color: var(--ink2);
+  text-align: center; padding: 3px; }
+/* charts */
+.viz { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 12px 0; }
+.viz h3 { margin: 0 0 2px; font-size: 16px; }
+.viz .sub { font-size: 13px; color: var(--ink2); margin: 0 0 12px; }
+.brow { display: grid; grid-template-columns: 240px 1fr; gap: 10px; align-items: center; margin: 6px 0; }
+.brow .name { font-size: 13px; color: var(--ink); }
+.brow .name small { display: block; color: var(--ink2); font-size: 12px; }
+@media (max-width: 560px) { .brow { grid-template-columns: 1fr; gap: 2px; } }
+.track { position: relative; height: 20px; }
+.bar1 { display: flex; align-items: center; gap: 8px; height: 20px; }
+.bar1 i { display: block; height: 20px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar1 span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.bar1 i:hover { filter: brightness(1.12); }
+.seg { display: flex; gap: 2px; height: 22px; }
+.seg i { display: flex; align-items: center; justify-content: flex-start; min-width: 0; flex-basis: 0; height: 22px;
+  font: 600 11px/1 system-ui, sans-serif; font-style: normal; padding-left: 5px; white-space: nowrap; }
+.seg i:last-child { border-radius: 0 4px 4px 0; }
+.seg i:hover { filter: brightness(1.12); outline: 2px solid var(--ink); outline-offset: -2px; }
+.s-b1 { background: var(--b1); color: var(--b1-ink); }
+.s-b2 { background: var(--b2); color: var(--b2-ink); }
+.s-b3 { background: var(--b3); color: var(--b3-ink); }
+.s-cr { background: var(--crit); color: #ffffff; }
+.s-g1 { background: var(--g1); color: var(--g1-ink); }
+.s-g2 { background: var(--g2); color: var(--g2-ink); }
+.panel { margin: 18px 0 6px; }
+.panel h4 { margin: 0; font-size: 14px; }
+.panel p { margin: 0 0 6px; font-size: 13px; color: var(--ink2); }
+details { margin: 10px 0; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">Visual examples</a> &nbsp;/&nbsp; How the pieces fit</div>
+<main>
+<h1>How the pieces fit</h1>
+<p class="lede">The flow from a description to a native interface, what crosses between the parts, where logic lives, and the layout proposed in the direction.</p>
+<h2>From a description to a native interface</h2>
+<p>Everything an author writes becomes a tree. A realiser only ever sees a tree. The realiser is the only part that knows a toolkit, so everything to its left can be written once and shared.</p>
+
+<div class="flow">
+  <div class="box"><h4>Author</h4><p>Writes a description, as text in the language or as calls to a builder.</p>
+    <span class="chip">text</span><span class="chip">builder calls</span></div>
+  <div class="arrow"><b>→</b>parse<br>or build</div>
+  <div class="box shared"><h4>Runtime <span class="chip">shared, written once</span></h4>
+    <ul><li>checks the description against the host's contract</li><li>holds what a person is typing</li>
+    <li>computes values</li><li>chooses translations, writes numbers and dates</li></ul></div>
+  <div class="arrow"><b>→</b>tree<br><b>←</b>events</div>
+  <div class="box per"><h4>Realiser <span class="chip">one per toolkit</span></h4>
+    <p>Turns the tree into real controls and follows the toolkit's own conventions.</p>
+    <span class="chip">Qt</span><span class="chip">GTK</span><span class="chip">egui</span>
+    <span class="chip">Avalonia</span><span class="chip">HTML</span></div>
+  <div class="arrow"><b>→</b></div>
+  <div class="box"><h4>Native interface</h4><p>Looks and behaves like the application it is in.</p></div>
+</div>
+<div class="flow">
+  <div class="box host"><h4>Host application</h4><p>Publishes a contract: what can be read, changed, and done,
+  and how far each place trusts what it loads. Supplies values, carries out actions, and may refuse them
+  with a reason.</p></div>
+  <div class="arrow"><b>↕</b>values, actions,<br>refusals</div>
+  <div class="box shared" style="flex: 2 1 300px"><h4>to and from the runtime</h4>
+  <p>The runtime only ever asks for what the contract allows in that place. The host checks authority again
+  when it acts.</p></div>
+</div>
+<div class="legendrow"><span><span class="sw" style="background:var(--box2)"></span>shared between every host</span>
+<span><span class="sw" style="background:var(--box3)"></span>written per toolkit</span>
+<span><span class="sw" style="background:var(--box4)"></span>written per application</span></div>
+
+<h2>Two ways in, one tree</h2>
+<p>A parser and a programmatic builder can produce the same semantic tree. The snippet uses an illustrative notation.</p>
+<p class="label">Illustrative parser and builder</p><pre><code>const parsed = describe`
+  group preferences "Preferences"
+    field notifications boolean "Show notifications"
+`;
+
+const built = group("preferences", "Preferences", [
+  field("notifications", "boolean", "Show notifications"),
+]);</code></pre>
+<p>The fifth experiment tested exactly this. The same sleep timer was written as a text description and as a Lua program that builds the tree. Both produce the same tree, and one test suite passed for both.</p>
+<div class="cols wide"><div><p class="label">As a text description</p><pre><code>outline
+  group timer
+    label @timer
+    field hours
+      label @hours
+      when phase == #idle
+    field minutes
+      label @minutes
+      when phase == #idle
+    action start
+      label @start
+      when phase == #idle
+      enabled chosen &gt; seconds(0)
+      reason @choose_a_time
+      command start</code></pre></div><div><p class="label">As a program that builds the tree</p><pre><code>if s.phase == "idle" then
+  local none = s.hours == 0 and s.minutes == 0
+  add { id = "timer/hours", is = "field",
+        label = msg("hours"), kind = "integer 0..23",
+        value = s.hours }
+  add { id = "timer/minutes", is = "field",
+        label = msg("minutes"), kind = "integer 0..59",
+        value = s.minutes }
+  add { id = "timer/start", is = "action",
+        label = msg("start"), enabled = not none,
+        reason = none and msg("choose_a_time") or nil }
+end
+ui:show(parts)</code></pre></div></div>
+
+<div class="scroll"><table>
+<tr><th></th><th>Text description</th><th>Builder</th></tr>
+<tr><td>Can be inspected before anything runs</td><td>Yes: what it needs, its words, its outline</td>
+    <td>No: it has to run to show its structure</td></tr>
+<tr><td>Structure that depends on data or state</td><td>Awkward</td><td>Natural: it is ordinary code</td></tr>
+<tr><td>Suits</td><td>Interface loaded from someone the application does not fully trust</td>
+    <td>Interface built by the application's own code, or by a trusted plugin</td></tr>
+</table></div>
+<h2>What crosses the boundary</h2>
+<p>Nothing that crosses names a widget, a position, or a colour.</p>
+<div class="cols"><div><p class="label">To the realiser: a field in the tree</p><pre><code>{
+  "id": "new_member/fee", "is": "field",
+  "label": "Årsavgift",
+  "kind": {"is": "money", "currency": "SEK"},
+  "text": "349,50",
+  "value": {"minor": 34950, "currency": "SEK"},
+  "problem": null, "required": true, "enabled": true,
+  "owner": "person", "suggested": "350 kr"
+}</code></pre><p class="cap">The realiser chooses a control from <code>kind</code>, shows <code>problem</code> at the field, and uses <code>id</code> to keep focus and typed text in place.</p></div><div><p class="label">To the realiser: an action in the tree</p><pre><code>{
+  "id": "members/ms/m2/remove", "is": "action",
+  "label": "Ta bort",
+  "enabled": true, "reason": null,
+  "consequence": "irreversible",
+  "subject": "Astrid Lindgren",
+  "confirm": "Astrid Lindgren tas bort ur registret.
+              Det går inte att ångra."
+}</code></pre><p class="cap"><code>consequence</code> comes from the application, not the author. The host confirms an irreversible action itself, naming <code>subject</code>.</p></div></div>
+<div class="cols"><div><p class="label">Back from the realiser: four kinds of event</p><pre><code>{"edit": "new_member/fee", "text": "349,50"}
+{"reset": "new_member/fee"}
+{"press": "members/ms/m2/remove", "confirmed": true}
+{"need": "members/ms", "from": 500, "to": 1000}</code></pre><p class="cap">An edit, a reset to the suggestion, a press, and a request for more of a long list.</p></div><div><p class="label">Between the runtime and the host application</p><pre><code>→ {"act": "addMember", "args": {...}}
+← {"ok": false,
+   "problems": [{"param": "identity",
+                 "text": "Personnumret är redan registrerat."}]}
+
+→ {"write": "volume", "value": 0.5}
+← {"ok": true}</code></pre><p class="cap">A refusal names the argument that was wrong, and the runtime shows it at the field that argument came from.</p></div></div>
+<h2>Who owns what</h2>
+
+<div class="flow">
+  <div class="box"><h4>The author</h4><ul><li>what is there, in reading order</li><li>which things belong together</li>
+    <li>their own words and translations</li><li>what depends on what</li>
+    <li>a fallback for anything a host may lack</li></ul></div>
+  <div class="box shared"><h4>The shared runtime</h4><ul><li>whether a description is admitted</li>
+    <li>what a person is typing, kept apart from the value</li><li>computed values</li>
+    <li>numbers, dates, money, durations written for the reader</li><li>which translation applies</li></ul></div>
+  <div class="box per"><h4>The realiser</h4><ul><li>which control shows each part</li>
+    <li>arrangement, spacing, colours, fonts</li><li>how a dangerous action is confirmed</li>
+    <li>focus, selection, scrolling</li><li>the platform's accessibility interface</li></ul></div>
+  <div class="box host"><h4>The host application</h4><ul><li>the contract it publishes</li>
+    <li>how far each place trusts what it loads</li><li>the wording and consequence of its own actions</li>
+    <li>its own words</li></ul></div>
+</div>
+<h2>Admission: decided before anything is shown</h2>
+<p>A host publishes a contract. A description is checked against it, and against what that place in the host allows, before any of it runs or appears. No host guesses.</p>
+<div class="cols"><div><p class="label">A contract (an “offer”), written by the host's developers</p><pre><code>offer registry 1
+
+read members : list of Member     -- can be read
+cell note : text                  -- can also be changed
+act addMember(name: text, identity: text,
+              kind: MemberKind, fee: integer)
+  consequence changes
+act follow
+  labelled host                   -- the host words it
+presenter waveform                -- only this host has it
+
+profile admin                     -- one place in the host
+  allows drafts, expressions, kinds, acts
+  limit parts 800</code></pre></div><div><p class="label">The report every load produces</p><pre><code>{
+  "admitted": true,
+  "file": "main.guest",
+  "needs": ["drafts", "expressions", "session lua"],
+  "missing": [],
+  "faults": [],
+  "notes": ["the author ships no de translation;
+             the author's words are in en"],
+  "language": "en"
+}</code></pre></div></div>
+
+<div class="flow">
+  <div class="box"><h4>Description + contract</h4><p>The description's first lines say what it needs. The runtime
+  works the needs out itself too, and refuses a description that understates them.</p></div>
+  <div class="arrow"><b>→</b></div>
+  <div class="box"><h4>Admitted</h4><p>The sleep timer in a player that runs Lua: the full timer.</p></div>
+  <div class="box"><h4>Fallback loaded</h4><p>The same package in a player that runs no author logic: a
+  reduced panel the author wrote, saying so in the author's words.</p></div>
+  <div class="box"><h4>Refused whole</h4><p>A profile card that tries to word the site's Follow action as
+  “Claim your free prize”. Nothing of it is shown.</p></div>
+</div>
+<h2>Three levels of logic</h2>
+<p>Each case in the fifth experiment was written at the lowest level that could carry it.</p>
+
+<div class="stack3">
+  <div class="level"><h4>1. Names only</h4><p>A part refers to a value by name. Nothing is computed.</p>
+    <p><b>Carried:</b> the whole profile card. <b>Loadable by:</b> a host that permits the capabilities the description uses.</p></div>
+  <div class="level"><h4>2. Expressions</h4><p>Pure computation with a step budget, finite list operations, and no recursion. Standard, part of the language.</p>
+    <p><b>Carried:</b> member registration without a general-purpose author script. <b>Loadable by:</b> a
+    host that runs no author code, because the cost is bounded.</p></div>
+  <div class="level"><h4>3. A session</h4><p>Author logic in a scripting language the host chooses, or compiled
+    into the host. Anything with time, steps, or effects.</p>
+    <p><b>Carried:</b> the sleep timer. <b>Loadable by:</b> a host that grants it. Opaque: the host cannot see
+    what the script will do before it runs.</p></div>
+</div>
+<div class="note">The line the experiment found: computation that is a function of its inputs is standard.
+Anything with time or steps is a session, or absent.</div>
+<h2>The layout proposed in the direction</h2>
+<p class="note warn">The shared Rust core and C wrapper were prototyped. The WebAssembly wrapper is a proposal.</p>
+
+<div class="flow">
+  <div class="box shared" style="flex: 2 1 280px"><h4><code>my-library</code> <span class="chip">the core, plain Rust</span></h4>
+    <p>The parser and the structure it produces. The builder could live here or in a package of its
+    own.</p>
+    <span class="chip">parser</span><span class="chip">the parsed structure</span>
+    <span class="chip">builder?</span></div>
+  <div class="arrow"><b>→</b></div>
+  <div class="box per"><h4><code>my-library-ffi</code></h4><p>Exposes the core through a C ABI.</p>
+    <span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span>
+    <span class="chip">Python</span><span class="chip">Swift</span><span class="chip">…</span></div>
+  <div class="box per"><h4><code>my-library-wasm</code></h4><p>Exposes the core to WebAssembly.</p>
+    <span class="chip">browsers</span><span class="chip">JavaScript</span>
+    <span class="chip">any WASM host</span></div>
+</div>
+<p class="small">Names are placeholders. Rust programs use the core directly. The fifth experiment's prototype
+had this shape on the C side: a core crate and a separate crate for the C boundary, used from C++, C#, Python,
+and Rust. A WebAssembly build was never tried.</p>
+<h3>A possible single file</h3>
+<div class="cols"><div class="filebox">
+  <div class="name">my-widget.ui</div>
+  <div class="part script"><b>Script</b><br><span class="small">Lua, for example</span></div>
+  <div class="sep">some separator</div>
+  <div class="part desc"><b>Description</b><br><span class="small">the language</span></div>
+</div><div><p>One file with a script block and a description block, in the manner of a Vue single-file
+component, so that editors can offer tooling for both parts.</p>
+<p class="small">A possible future goal, and undecided. No experiment explored it. One finding would shape it:
+a host should be able to tell what a file needs, and decline the script part, before running any of it.</p>
+</div></div>
+</main>
+<footer>Companion to the <a href="../README.md">research report</a>. See <a href="../02-concepts.md">page 2</a>, <a href="../05-how-it-runs.md">page 5</a>, <a href="../06-logic-text-trust.md">page 6</a>, and <a href="../01-direction.md">page 1</a>.</footer>
+</body>
+</html>
